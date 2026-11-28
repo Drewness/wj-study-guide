@@ -317,7 +317,7 @@ function updateWorkspace(mode) {
       "Vocabulary & general information",
       "TEST COVERAGE",
     ],
-    cards: ["Flashcards", "Vocabulary practice", "FLASHCARD RANKS"],
+    cards: ["Flashcards", "All practice-test questions", "FLASHCARD RANKS"],
   };
   const [title, description, contents] = titles[mode];
   element("task-title").innerHTML = `${title}<span>.</span>`;

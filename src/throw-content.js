@@ -164,6 +164,11 @@ export const practiceRanks = studySections
     ),
   }));
 
+export function getPracticeRanks(rank) {
+  const ceiling = practiceRanks.findIndex((entry) => entry.id === rank);
+  return practiceRanks.slice(0, ceiling + 1);
+}
+
 function techniqueRanks(id) {
   return practiceRanks
     .filter((rank) =>
@@ -204,6 +209,7 @@ export function filterTechniques({
   group = "all",
   rank = "all",
 } = {}) {
+  const includedRanks = new Set(getPracticeRanks(rank).map((entry) => entry.id));
   const words = query
     .trim()
     .split(/\s+/)
@@ -221,7 +227,7 @@ export function filterTechniques({
       : words.every((word) => text.includes(word));
     return (
       (group === "all" || technique.group === group) &&
-      (rank === "all" || technique.ranks.includes(rank)) &&
+      (rank === "all" || technique.ranks.some((id) => includedRanks.has(id))) &&
       matches
     );
   });

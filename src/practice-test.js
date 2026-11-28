@@ -127,6 +127,14 @@ function regradeCorrectedDirection(id, question, answer) {
   }
 }
 
+function restoreQuestionIndex(value, questionIds) {
+  const savedIndex = Number.isInteger(value.index)
+    ? Math.min(value.questionIds.length - 1, Math.max(0, value.index))
+    : 0;
+  const retainedIndex = questionIds.indexOf(value.questionIds[savedIndex]);
+  return retainedIndex >= 0 ? retainedIndex : Math.min(savedIndex, questionIds.length - 1);
+}
+
 function restoreSession(value) {
   const config = validSettings(value?.config);
   if (
@@ -137,19 +145,21 @@ function restoreSession(value) {
     return null;
   if (!Array.isArray(value.questionIds) || !value.questionIds.length)
     return null;
+  const questionIds = value.questionIds.filter((id) => id !== "ikkyu:general:18:1:3");
   const eligible = new Set(
     getQuestionPool(config.rank, config.categories).map(
       (question) => question.id,
     ),
   );
   if (
+    !questionIds.length ||
     new Set(value.questionIds).size !== value.questionIds.length ||
-    value.questionIds.some((id) => !eligible.has(id))
+    questionIds.some((id) => !eligible.has(id))
   )
     return null;
-  const choiceSets = restoreChoiceSets(value, config);
+  const choiceSets = restoreChoiceSets({ ...value, questionIds }, config);
   const answers = {};
-  for (const id of value.questionIds) {
+  for (const id of questionIds) {
     const saved = value.answers?.[id];
     if (!saved) continue;
     const revealed = saved.revealed === true;
@@ -165,15 +175,12 @@ function restoreSession(value) {
     };
     regradeCorrectedDirection(id, question, answers[id]);
   }
-  const index = Number.isInteger(value.index)
-    ? Math.min(value.questionIds.length - 1, Math.max(0, value.index))
-    : 0;
   return {
     config,
-    questionIds: value.questionIds,
+    questionIds,
     choiceSets,
     answers,
-    index,
+    index: restoreQuestionIndex(value, questionIds),
     stage: value.stage,
   };
 }
@@ -289,7 +296,9 @@ export function createPracticeTest({
     </div>`;
   const find = (id) => container.querySelector(`#${id}`);
   let settings = validSettings(storage.read("test:settings", {}));
-  let session = restoreSession(storage.read("test:session", null));
+  const savedSession = storage.read("test:session", null);
+  let session = restoreSession(savedSession);
+  if (Array.isArray(savedSession?.questionIds) && savedSession.questionIds.includes("ikkyu:general:18:1:3")) persist();
   for (const rank of testRanks) {
     const option = node(
       "option",

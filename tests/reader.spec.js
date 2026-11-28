@@ -4,6 +4,7 @@ import {
   throwGroups,
   throwingTechniques,
   practiceRanks,
+  getPracticeRanks,
   filterTechniques,
   normalizeTechnique,
 } from "../src/throw-content.js";
@@ -595,7 +596,17 @@ test("the throwing catalog contains all source groups, exact rank mappings, and 
   expect(practiceRanks).toHaveLength(6);
   expect(
     practiceRanks.map((rank) => filterTechniques({ rank: rank.id }).length),
-  ).toEqual([6, 6, 6, 4, 2, 2]);
+  ).toEqual([6, 12, 18, 22, 24, 26]);
+  for (const [index, rank] of practiceRanks.entries()) {
+    const included = practiceRanks.slice(0, index + 1);
+    expect(getPracticeRanks(rank.id)).toEqual(included);
+    const ranks = new Set(included.map((entry) => entry.id));
+    const expected = throwingTechniques.filter((technique) => technique.ranks.some((id) => ranks.has(id)));
+    expect(filterTechniques({ rank: rank.id })).toEqual(expected);
+    expect(filterTechniques({ rank: rank.id, group: "ikkyo" })).toEqual(expected.filter((technique) => technique.group === "ikkyo"));
+  }
+  expect(getPracticeRanks("unknown")).toEqual([]);
+  expect(filterTechniques({ rank: "unknown" })).toEqual([]);
   expect(filterTechniques({ query: "SASAE" })[0].ranks).toEqual(["gokyu"]);
   expect(filterTechniques({ query: "o soto gari" })[0].id).toBe("osotogari");
   expect(filterTechniques({ query: "o soto gari" })).toHaveLength(1);
@@ -655,6 +666,9 @@ test("the native throw catalog filters, handles empty results, and plays the mat
   await page
     .getByRole("combobox", { name: "Throw rank", exact: true })
     .selectOption("gokyu");
+  await expect(page.locator("#throw-results button")).toHaveCount(1);
+  await expect(page.locator(".throw-row-ranks")).toHaveText("Rokyu");
+  await page.getByRole("searchbox", { name: "Search throws" }).fill("Kani basami");
   await expect(page.locator("#throw-empty")).toBeVisible();
   await expect(page.locator("#throw-detail")).toBeHidden();
   await page.locator("#throw-empty-reset").click();
@@ -708,12 +722,13 @@ test("rank practice preserves source tasks and independent local progress", asyn
   await page
     .getByRole("combobox", { name: "Practice rank" })
     .selectOption("sankyu");
-  await expect(page.locator("#practice-requirements input")).toHaveCount(11);
+  await expect(page.locator("#practice-requirements input")).toHaveCount(30);
+  await expect(page.locator("#practice-progress")).toHaveText("1 / 30 practiced");
   await expect(page.locator("#practice-requirements")).toContainText(
     "First two sets of Nage No Kata",
   );
   await expect(
-    page.getByRole("checkbox", {
+    page.locator('.practice-row[data-rank="sankyu"]').getByRole("checkbox", {
       name: "Teach one forward throw",
       exact: true,
     }),
@@ -752,6 +767,72 @@ test("rank practice preserves source tasks and independent local progress", asyn
     path: `test-results/${test.info().project.name}-practice.png`,
     fullPage: true,
   });
+});
+
+test("cumulative rank practice labels ownership and preserves source-rank checks", async ({ page }) => {
+  await page.route("https://fonts.googleapis.com/**", (route) => route.fulfill({ contentType: "text/css", body: "" }));
+  await page.route("https://i.ytimg.com/**", (route) => route.abort());
+  await page.goto("./", { waitUntil: "domcontentloaded" });
+  const low = practiceRanks[0];
+  const high = practiceRanks.at(-1);
+  await page.evaluate(({ low, high }) => {
+    localStorage.setItem(`wj:throws:checks:${low.id}`, JSON.stringify([low.requirements[0].text]));
+    localStorage.setItem(`wj:throws:checks:${high.id}`, JSON.stringify([high.requirements[0].text]));
+  }, { low, high });
+  await page.getByRole("button", { name: /Throw Guide/ }).click();
+  await page.getByRole("tab", { name: "Rank practice" }).click();
+  for (const [index, rank] of practiceRanks.entries()) {
+    await page.getByRole("combobox", { name: "Practice rank" }).selectOption(rank.id);
+    const expected = practiceRanks.slice(0, index + 1).flatMap((sourceRank) => sourceRank.requirements.map((requirement) => ({
+      rank: sourceRank.id, label: sourceRank.title, text: requirement.text, page: `#page=${requirement.page}`,
+    })));
+    expect(await page.locator(".practice-row").evaluateAll((rows) => rows.map((row) => ({
+      rank: row.dataset.rank,
+      label: row.querySelector(".practice-rank-label").textContent,
+      text: row.querySelector("label span").textContent,
+      page: new URL(row.querySelector(".practice-rank-label").href).hash,
+    })))).toEqual(expected);
+    await expect(page.locator("#practice-requirements input")).toHaveCount([6, 12, 19, 30, 40, 48][index]);
+  }
+  await page.getByRole("combobox", { name: "Practice rank" }).selectOption("sankyu");
+  const sharedTask = "Teach one forward throw";
+  const owners = getPracticeRanks("sankyu").filter((rank) => rank.requirements.some((entry) => entry.text === sharedTask));
+  expect(owners).toHaveLength(2);
+  const lowerCheck = page.locator(`.practice-row[data-rank="${owners[0].id}"]`).getByRole("checkbox", { name: sharedTask, exact: true });
+  const upperCheck = page.locator(`.practice-row[data-rank="${owners[1].id}"]`).getByRole("checkbox", { name: sharedTask, exact: true });
+  await lowerCheck.check();
+  await expect(lowerCheck).toHaveAccessibleDescription(owners[0].title);
+  await expect(upperCheck).not.toBeChecked();
+  await expect(page.locator("#practice-progress")).toHaveText("2 / 30 practiced");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: /Throw Guide/ }).click();
+  await expect(lowerCheck).toBeChecked();
+  await expect(upperCheck).not.toBeChecked();
+  await expect(page.locator("#practice-progress")).toHaveText("2 / 30 practiced");
+  await page.getByRole("button", { name: "View O-soto-gari", exact: true }).click();
+  await expect(page.getByRole("combobox", { name: "Throw rank", exact: true })).toHaveValue("sankyu");
+  await expect(page.locator("#throw-results button")).toHaveCount(22);
+  await expect(page.locator('[data-technique="osotogari"] .throw-row-ranks')).toHaveText("Rokyu");
+  await expect(page.locator("#throw-detail h3")).toHaveText("O-soto-gari");
+  await page.getByRole("tab", { name: "Rank practice" }).click();
+  for (const width of [320, 680, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.locator(".practice-row").evaluateAll((rows) => rows.every((row) => {
+      const bounds = row.getBoundingClientRect();
+      const label = row.querySelector("label").getBoundingClientRect();
+      const rank = row.querySelector(".practice-rank-label").getBoundingClientRect();
+      return bounds.left >= 0 && bounds.right <= innerWidth && label.right <= rank.left;
+    }))).toBe(true);
+    await page.screenshot({ path: test.info().outputPath(`cumulative-practice-${width}.png`), fullPage: true });
+  }
+  await page.getByRole("button", { name: "Clear checks", exact: true }).click();
+  await expect(page.locator("#practice-progress")).toHaveText("0 / 30 practiced");
+  for (const rank of getPracticeRanks("sankyu")) {
+    expect(await page.evaluate((id) => JSON.parse(localStorage.getItem(`wj:throws:checks:${id}`)), rank.id)).toEqual([]);
+  }
+  expect(await page.evaluate((id) => JSON.parse(localStorage.getItem(`wj:throws:checks:${id}`)), high.id)).toEqual([high.requirements[0].text]);
+  await page.getByRole("combobox", { name: "Practice rank" }).selectOption("ikkyu");
+  await expect(page.locator("#practice-progress")).toHaveText("1 / 48 practiced");
 });
 
 test("throw catalog and practice fit narrow phones, tablets, and desktops", async ({

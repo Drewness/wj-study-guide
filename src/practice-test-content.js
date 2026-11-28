@@ -64,6 +64,7 @@ export const testQuestionBank = rankOrder
     const section = studySections.find((entry) => entry.id === id);
     return section.pages.flatMap((page) => pageQuestions(section, page));
   })
+  .filter((question) => question.id !== "ikkyu:general:18:1:3")
   .map(withSupplementalAnswer);
 
 export function getChoiceExplanation(choice, currentQuestionId) {

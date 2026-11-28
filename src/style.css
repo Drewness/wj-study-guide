@@ -1704,6 +1704,8 @@ select {
   gap: 13px;
   align-items: flex-start;
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 13px;
   line-height: 1.8;
   color: #385170;
@@ -1719,6 +1721,8 @@ select {
 .practice-row input:checked + span {
   color: var(--muted);
 }
+.practice-row .practice-rank-label { flex-shrink: 0; font-size: 10px; color: #607087; white-space: nowrap; }
+.throw-row-text .throw-row-ranks { color: #607087; font-size: 10px; margin-top: 4px; }
 @media (max-width: 1050px) {
   .throw-filters {
     grid-template-columns: 1fr 1fr;
@@ -2053,9 +2057,11 @@ select {
   padding: 0 0 12px;
 }
 .test-choice {
-  display: flex;
+  display: grid;
+  grid-template-columns: 17px 12px minmax(0, 1fr);
   align-items: center;
-  gap: 11px;
+  align-content: center;
+  column-gap: 10px;
   min-width: 0;
   min-height: 76px;
   border: 1px solid #d5deea;
@@ -2081,22 +2087,35 @@ select {
   accent-color: var(--blue);
 }
 .test-choice-letter {
+  padding-top: 1px;
   font-size: 10px;
   font-weight: 650;
+  line-height: 20px;
   color: #8392a5;
 }
 .test-choice-body {
-  flex: 1;
   min-width: 0;
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 20px;
   overflow-wrap: anywhere;
+}
+.test-choice-body > span {
+  display: block;
 }
 .test-choice-status {
   display: block;
-  min-height: 17px;
+  margin-top: 4px;
   font-size: 10px;
   font-weight: 600;
+  line-height: 16px;
+}
+.test-choice-status:empty {
+  display: none;
+}
+.test-choice[data-result="correct"],
+.test-choice[data-result="review"] {
+  align-items: start;
+  align-content: start;
 }
 .test-selection-order {
   display: block;
@@ -2397,19 +2416,33 @@ select {
 .flashcards-direction button[aria-pressed=true] { background: #e7eef7; color: var(--blue); font-weight: 700; }
 .flashcards-controls .outline-button { min-height: 40px; }
 .flashcards-meta { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0 12px; color: var(--muted); font-size: 10px; }
-.flashcard-face { width: 100%; min-height: 245px; perspective: 1200px; border: 0; border-radius: 5px; background: transparent; padding: 0; text-align: center; touch-action: pan-y; }
-.flashcard-inner { position: relative; width: 100%; min-height: 245px; display: block; transform-style: preserve-3d; transition: transform 420ms cubic-bezier(.2,.65,.3,1); }
+.flashcard-face { width: 100%; min-height: 280px; perspective: 1200px; border: 0; border-radius: 5px; background: transparent; padding: 0; text-align: center; touch-action: pan-y; }
+.flashcard-inner { position: relative; width: 100%; min-height: 280px; display: grid; transform-style: preserve-3d; transition: transform 420ms cubic-bezier(.2,.65,.3,1); }
 .flashcard-face.flipped .flashcard-inner { transform: rotateY(180deg); }
-.flashcard-front, .flashcard-back { position: absolute; inset: 0; min-height: 245px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; border: 1px solid #d6dde7; border-top: 3px solid var(--blue); border-radius: 5px; background: #fff; padding: 28px 20px; backface-visibility: hidden; }
+.flashcard-front, .flashcard-back { grid-area: 1 / 1; min-width: 0; min-height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; border: 1px solid #d6dde7; border-top: 3px solid var(--blue); border-radius: 5px; background: #fff; padding: 26px 24px; backface-visibility: hidden; }
 .flashcard-face:hover .flashcard-front, .flashcard-face:hover .flashcard-back { background: #f7f9fc; }
 .flashcard-back { transform: rotateY(180deg); }
+.card-answer-content { display: flex; flex-direction: column; gap: 18px; width: min(620px, 100%); margin-inline: auto; color: var(--blue); text-align: center; font-size: 17px; line-height: 1.45; }
+.card-answer-items { display: grid; gap: 10px 24px; align-items: center; }
+.card-answer-item { display: block; min-width: 0; overflow-wrap: anywhere; }
+.card-answer-item strong { font-size: inherit; line-height: inherit; font-weight: 700; }
+.card-answer-gloss { display: block; margin-top: 2px; color: #52657d; font-size: 0.92em; font-style: italic; font-weight: 400; }
+.card-answer-detail { display: block; margin-top: 4px; font-size: 0.88em; font-weight: 400; color: #52657d; }
+.card-answer-note { display: block; font-size: 11px; font-weight: 400; line-height: 1.5; color: #52657d; }
+.card-answer-content[data-layout="grid"] .card-answer-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card-answer-content[data-layout="numbers"] .card-answer-items { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--answer-rows), auto); grid-auto-flow: column; }
+.card-answer-content[data-layout="list"] { font-size: 16px; }
+.card-answer-content[data-layout="prose"] { font-size: 22px; }
+.flashcard-face[data-category="general"] .card-answer-content[data-layout="prose"] { font-size: 20px; }
+.card-answer-content.card-answer-detailed { font-size: 16px; }
+.flashcard-reference .source-note { font-size: 10px; line-height: 1.5; margin: 6px 0 0; text-align: center; }
 .flashcard-language { font-size: 9px; font-weight: 700; color: var(--red); letter-spacing: 1px; }
-.flashcard-front strong, .flashcard-back strong { color: var(--blue); font-size: 23px; line-height: 1.5; overflow-wrap: anywhere; max-width: 100%; }
+#cards-text { color: var(--blue); font-size: 23px; line-height: 1.5; overflow-wrap: anywhere; max-width: 100%; }
+.flashcard-face[data-category="general"] #cards-text { font-size: 20px; }
 .flashcard-action { font-size: 11px; color: #6b7b90; }
 .flashcard-pronunciation { display: block; margin-top: -10px; color: #607087; font-size: 13px; line-height: 1.5; font-style: italic; }
 .flashcard-answer-japanese { display: block; color: #092d62; font-size: 14px; font-weight: 700; }
 .flashcard-reference { min-height: 35px; padding: 10px 0; }
-.flashcard-reference .source-note { margin: 8px 0 0; }
 .flashcards-navigation { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding: 18px 0; }
 .flashcards-navigation button { min-height: 44px; font-size: 11px; }
 @media (max-width: 480px) {
@@ -2417,8 +2450,13 @@ select {
   .task-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .flashcards-controls>label, .flashcards-direction { width: 100%; }
   .flashcards-direction>div button { flex: 1; }
-  .flashcard-face, .flashcard-inner, .flashcard-front, .flashcard-back { min-height: 210px; }
-  .flashcard-front strong, .flashcard-back strong { font-size: 20px; }
+  .flashcard-front, .flashcard-back { padding: 22px 16px; gap: 18px; }
+  #cards-text { font-size: 20px; }
+  .flashcard-face[data-category="general"] #cards-text { font-size: 18px; }
+  .card-answer-content, .card-answer-content[data-layout="list"], .card-answer-content.card-answer-detailed { font-size: 15px; }
+  .card-answer-content[data-layout="prose"], .flashcard-face[data-category="general"] .card-answer-content[data-layout="prose"] { font-size: 18px; }
+  .card-answer-content[data-layout="grid"] .card-answer-items { grid-template-columns: 1fr; }
+  .card-answer-items { gap: 10px 16px; }
 }
 .print-root { display: none; }
 @media print {
@@ -2427,13 +2465,27 @@ select {
   .print-root { display: block; }
   .print-sheet { width: 8in; height: 10.25in; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, 1fr); gap: 0.12in; break-after: page; }
   .print-sheet:last-child { break-after: auto; }
-  .print-card { min-width: 0; border: 1px solid #7e8794; border-radius: 0.08in; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.12in; text-align: center; padding: 0.12in; break-inside: avoid; }
+  .print-card { position: relative; min-width: 0; min-height: 0; border: 1px solid #7e8794; border-radius: 0.08in; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.06in; text-align: center; padding: 0.1in 0.1in 0.08in; break-inside: avoid; }
   .print-card-spacer { visibility: hidden; }
   .print-card-language { font: 700 8pt Arial, sans-serif; color: #a01335; }
-  .print-card strong { font: 700 16pt "Arial Narrow", Arial, sans-serif; color: #092d62; line-height: 1.2; overflow-wrap: anywhere; }
+  .print-card-prompt { margin-top: auto; max-width: 100%; font: 700 26pt "Arial Narrow", Arial, sans-serif; color: #092d62; line-height: 1.2; overflow-wrap: anywhere; }
+  .print-card[data-category="general"] .print-card-prompt { font-size: 20pt; }
+  .print-card .card-answer-content { font-family: Arial, sans-serif; font-size: 10pt; line-height: 1.25; gap: 0.08in; flex: 1; justify-content: center; }
+  .print-card .card-answer-content[data-layout="prose"] { font-size: 13pt; }
+  .print-card .card-answer-items { gap: 0.06in 0.12in; }
+  .print-card .card-answer-content[data-layout="list"]:has(.card-answer-item:nth-child(5)):not(.card-answer-detailed) { font-size: 9pt; line-height: 1.2; }
+  .print-card .card-answer-content[data-layout="list"]:has(.card-answer-item:nth-child(5)):not(.card-answer-detailed) .card-answer-items { row-gap: 0.03in; }
+  .print-card .card-answer-content[data-layout="grid"] .card-answer-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .print-card .card-answer-content.card-answer-detailed { font-size: 8.5pt; }
+  .print-card .card-answer-detail { margin-top: 2px; font-size: 1em; }
+  .print-card .card-answer-note { font-size: 7.5pt; line-height: 1.3; }
+  .print-card-reading { grid-column: 2; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; min-width: 0; container-type: inline-size; }
   .print-card-pronunciation { font: italic 10pt Arial, sans-serif; color: #607087; }
   .print-card-japanese { font: 700 10pt Arial, sans-serif; color: #092d62; }
-  .print-card-rank { margin-top: auto; font: 700 7.5pt Arial, sans-serif; color: #607087; text-transform: uppercase; }
+  .print-card-reading > span, .print-card-reading > em { font-size: min(10pt, calc(100cqw * var(--reading-scale, 1))); white-space: nowrap; }
+  .print-card-footer { display: grid; grid-template-columns: 0.78in minmax(0, 1fr) 0.78in; align-items: end; column-gap: 0.05in; width: 100%; margin-top: auto; flex-shrink: 0; font: 700 7.5pt Arial, sans-serif; color: #607087; }
+  .print-card-number { grid-column: 1; text-align: left; }
+  .print-card-rank { grid-column: 3; text-align: right; text-transform: uppercase; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   .flashcard-inner { transition: none; }

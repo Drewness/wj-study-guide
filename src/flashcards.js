@@ -11,11 +11,99 @@ function node(tag, text, className) {
   return result;
 }
 
+function getQuestion(card, frontIsEnglish) {
+  if (card.category === "general") return card.prompt;
+  return frontIsEnglish ? card.english : card.japanese;
+}
+
+function getAnswer(card, frontIsEnglish) {
+  if (card.category === "general") return card.hasAnswer ? card.english : "No guide answer supplied";
+  return frontIsEnglish ? card.japanese : card.english;
+}
+
+function getFrontLanguage(card, frontIsEnglish) {
+  if (card.category === "general") return "QUESTION";
+  return frontIsEnglish ? "ENGLISH" : "JAPANESE";
+}
+
+function getPrintText(card, side) {
+  if (side === "front") {
+    return card.category === "general" ? card.prompt : card.japanese;
+  }
+  if (card.category === "general") return card.hasAnswer ? card.english : "No guide answer supplied";
+  return card.english;
+}
+
+function appendAnswerContent(container, card, answer) {
+  const presentation = card.presentation ?? {
+    layout: "prose", items: [{ lead: answer, gloss: "", detail: "" }], note: "",
+  };
+  container.replaceChildren();
+  container.className = "card-answer-content";
+  container.dataset.layout = presentation.layout;
+  container.classList.toggle("card-answer-detailed", presentation.items.some((item) => item.detail));
+  const list = node("span", undefined, "card-answer-items");
+  if (presentation.layout !== "prose") list.setAttribute("role", "list");
+  list.style.setProperty("--answer-rows", Math.ceil(presentation.items.length / 2));
+  for (const entry of presentation.items) {
+    const item = node("span", undefined, "card-answer-item");
+    if (presentation.layout !== "prose") item.setAttribute("role", "listitem");
+    item.append(node("strong", entry.lead));
+    if (entry.gloss) item.append(node("em", entry.gloss, "card-answer-gloss"));
+    if (entry.detail) item.append(node("span", entry.detail, "card-answer-detail"));
+    list.append(item);
+  }
+  container.append(list);
+  if (presentation.note) container.append(node("small", presentation.note, "card-answer-note"));
+}
+
+function createPrintReadingLine(tag, text, className, fontStyle) {
+  const line = node(tag, text, className);
+  const context = document.createElement("canvas").getContext("2d");
+  if (context) {
+    context.font = `${fontStyle} 100px Arial`;
+    const width = context.measureText(text).width;
+    if (width > 0) line.style.setProperty("--reading-scale", String(98 / width));
+  }
+  return line;
+}
+
+function appendPrintBackMetadata(item, card) {
+  if (card.category !== "vocabulary") return;
+  const reading = node("div", undefined, "print-card-reading");
+  reading.append(createPrintReadingLine("span", card.japanese, "print-card-japanese", "700"));
+  const pronunciation = getPronunciation(card.japanese);
+  if (pronunciation) reading.append(createPrintReadingLine("em", pronunciation, "print-card-pronunciation", "italic"));
+  item.append(reading);
+}
+
+function createPrintCard(card, side, number) {
+  const item = node("article", undefined, "print-card");
+  item.dataset.cardId = card.id;
+  item.dataset.category = card.category;
+  if (side === "back") {
+    item.append(node("span", "ANSWER", "print-card-language"));
+    const content = node("div");
+    appendAnswerContent(content, card, getPrintText(card, side));
+    item.append(content);
+  } else {
+    item.append(node("strong", getPrintText(card, side), "print-card-prompt"));
+  }
+  const footer = node("footer", undefined, "print-card-footer");
+  const order = node("span", String(number), "print-card-number");
+  order.setAttribute("aria-label", `Card ${number}`);
+  footer.append(order);
+  if (side === "back") appendPrintBackMetadata(footer, card);
+  footer.append(node("span", card.rank, "print-card-rank"));
+  item.append(footer);
+  return item;
+}
+
 export function createFlashcards({ container, chapters, sourceUrl, storage }) {
   container.innerHTML = `
     <div class="flashcards-controls"><label>Target rank<select id="cards-rank"></select></label><div class="flashcards-direction"><span>Direction</span><div role="group" aria-label="Flashcard direction"><button id="cards-japanese" type="button" aria-pressed="true">Japanese to English</button><button id="cards-english" type="button" aria-pressed="false">English to Japanese</button></div></div><button id="cards-shuffle" class="outline-button" type="button" title="Shuffle cards"><i data-lucide="shuffle"></i><span>Shuffle</span></button></div>
     <div class="flashcards-meta"><output id="cards-position"></output><span id="cards-rank-label"></span></div>
-    <button id="cards-face" class="flashcard-face" type="button" aria-label="Reveal answer"><span class="flashcard-inner"><span class="flashcard-front"><span id="cards-language" class="flashcard-language"></span><strong id="cards-text"></strong><span id="cards-action" class="flashcard-action">Show answer</span></span><span class="flashcard-back"><span class="flashcard-language">ANSWER</span><strong id="cards-answer"></strong><span id="cards-answer-japanese" class="flashcard-answer-japanese" hidden></span><em id="cards-answer-pronunciation" class="flashcard-pronunciation" hidden></em><span class="flashcard-action">Show question</span></span></span></button>
+    <button id="cards-face" class="flashcard-face" type="button" aria-label="Reveal answer"><span class="flashcard-inner"><span class="flashcard-front"><span id="cards-language" class="flashcard-language"></span><strong id="cards-text"></strong><span id="cards-action" class="flashcard-action">Show answer</span></span><span class="flashcard-back"><span class="flashcard-language">ANSWER</span><span id="cards-answer"></span><span id="cards-answer-japanese" class="flashcard-answer-japanese" hidden></span><em id="cards-answer-pronunciation" class="flashcard-pronunciation" hidden></em><span class="flashcard-action">Show question</span></span></span></button>
     <div class="flashcard-reference"><a id="cards-source" class="source-link" target="_blank" rel="noopener"></a><p id="cards-note" class="source-note" hidden></p></div>
     <nav class="flashcards-navigation" aria-label="Flashcards"><button id="cards-previous" class="outline-button" type="button"><i data-lucide="chevron-left"></i>Previous</button><button id="cards-next" class="primary-button" type="button">Next<i data-lucide="chevron-right"></i></button></nav>`;
   const find = (id) => container.querySelector(`#${id}`);
@@ -28,10 +116,14 @@ export function createFlashcards({ container, chapters, sourceUrl, storage }) {
   };
   let cards = getFlashcards(state.rank);
   const ids = new Set(cards.map((card) => card.id));
-  const validOrder = Array.isArray(saved?.order) && saved.order.length === ids.size && new Set(saved.order).size === ids.size && saved.order.every((id) => ids.has(id));
-  state.order = validOrder ? saved.order : cards.map((card) => card.id);
-  state.index = validOrder && Number.isInteger(saved.index) ? Math.min(Math.max(saved.index, 0), state.order.length - 1) : 0;
-  if (!validOrder) state.flipped = false;
+  const savedOrder = Array.isArray(saved?.order) ? saved.order.filter((id) => id !== "ikkyu:general:18:1:3") : [];
+  const validOrder = savedOrder.length === ids.size && new Set(savedOrder).size === ids.size && savedOrder.every((id) => ids.has(id));
+  state.order = validOrder ? savedOrder : cards.map((card) => card.id);
+  if (validOrder && Number.isInteger(saved.index)) {
+    const retainedIndex = state.order.indexOf(saved.order[saved.index]);
+    state.index = retainedIndex >= 0 ? retainedIndex : Math.min(Math.max(saved.index, 0), state.order.length - 1);
+  }
+  if (!validOrder || saved?.order?.[saved.index] === "ikkyu:general:18:1:3") state.flipped = false;
   for (const rank of testRanks) {
     const option = node("option", `${rank.title} - ${rank.detail.replace("Senior ", "")}`);
     option.value = rank.id;
@@ -71,16 +163,17 @@ export function createFlashcards({ container, chapters, sourceUrl, storage }) {
     find("cards-japanese").setAttribute("aria-pressed", String(state.direction === "japanese"));
     find("cards-position").textContent = `${state.index + 1} / ${cards.length}`;
     find("cards-rank-label").textContent = card.rank;
-    const question = frontIsEnglish ? card.english : card.japanese;
-    const answer = frontIsEnglish ? card.japanese : card.english;
-    find("cards-language").textContent = frontIsEnglish ? "ENGLISH" : "JAPANESE";
+    const question = getQuestion(card, frontIsEnglish);
+    const answer = getAnswer(card, frontIsEnglish);
+    find("cards-language").textContent = getFrontLanguage(card, frontIsEnglish);
     find("cards-text").textContent = question;
-    find("cards-answer").textContent = answer;
-    const answerPronunciation = getPronunciation(card.japanese);
+    find("cards-face").dataset.category = card.category;
+    appendAnswerContent(find("cards-answer"), card, answer);
+    const answerPronunciation = card.category === "vocabulary" ? getPronunciation(card.japanese) : "";
     find("cards-answer-pronunciation").textContent = answerPronunciation;
     find("cards-answer-pronunciation").hidden = !state.flipped || !answerPronunciation;
-    find("cards-answer-japanese").textContent = frontIsEnglish ? "" : card.japanese;
-    find("cards-answer-japanese").hidden = !state.flipped || frontIsEnglish;
+    find("cards-answer-japanese").textContent = card.category === "vocabulary" && !frontIsEnglish ? card.japanese : "";
+    find("cards-answer-japanese").hidden = !state.flipped || card.category !== "vocabulary" || frontIsEnglish;
     find("cards-action").textContent = state.flipped ? "Show question" : "Show answer";
     find("cards-face").classList.toggle("flipped", state.flipped);
     find("cards-face").setAttribute("aria-label", state.flipped ? `Answer: ${answer}. Show question` : `${question}. Show answer`);
@@ -88,7 +181,7 @@ export function createFlashcards({ container, chapters, sourceUrl, storage }) {
     find("cards-source").textContent = `Student Guide - PDF page ${card.page}`;
     find("cards-source").hidden = !state.flipped;
     find("cards-note").textContent = card.sourceNote ?? "";
-    find("cards-note").hidden = !state.flipped || !card.sourceNote;
+    find("cards-note").hidden = !state.flipped || !find("cards-note").textContent;
     find("cards-previous").disabled = state.index === 0;
     find("cards-next").disabled = state.index === cards.length - 1;
     renderChapters();
@@ -142,6 +235,7 @@ export function createFlashcards({ container, chapters, sourceUrl, storage }) {
       document.body.append(printRoot);
     }
 
+    const cardNumbers = new Map(state.order.map((id, index) => [id, index + 1]));
     const printable = state.order.map((id) => cards.find((card) => card.id === id));
     const chunks = [];
     for (let index = 0; index < printable.length; index += 8) chunks.push(printable.slice(index, index + 8));
@@ -157,31 +251,7 @@ export function createFlashcards({ container, chapters, sourceUrl, storage }) {
           sheet.append(blank);
           continue;
         }
-        const item = document.createElement("article");
-        item.className = "print-card";
-        const language = document.createElement("span");
-        language.className = "print-card-language";
-        language.textContent = side === "front" ? "JAPANESE" : "ENGLISH";
-        const text = document.createElement("strong");
-        text.textContent = side === "front" ? card.japanese : card.english;
-        item.append(language, text);
-        if (side === "back") {
-          const pronunciation = getPronunciation(card.japanese);
-          if (pronunciation) {
-            const guide = document.createElement("em");
-            guide.className = "print-card-pronunciation";
-            guide.textContent = pronunciation;
-            item.append(guide);
-          }
-          const japanese = document.createElement("span");
-          japanese.className = "print-card-japanese";
-          japanese.textContent = card.japanese;
-          const rank = document.createElement("span");
-          rank.className = "print-card-rank";
-          rank.textContent = `Rank: ${card.rank}`;
-          item.append(japanese, rank);
-        }
-        sheet.append(item);
+        sheet.append(createPrintCard(card, side, cardNumbers.get(card.id)));
       }
       printRoot.append(sheet);
     }

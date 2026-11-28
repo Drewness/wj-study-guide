@@ -14,6 +14,7 @@ import {
   throwGroups,
   throwingTechniques,
   practiceRanks,
+  getPracticeRanks,
   filterTechniques,
   normalizeTechnique,
 } from "./throw-content.js";
@@ -122,12 +123,12 @@ export function createThrowGuide({
       <button id="practice-tab" role="tab" aria-controls="throw-practice" aria-selected="false"><i data-lucide="clipboard-check"></i>Rank practice</button>
     </div>
     <div id="throw-catalog" role="tabpanel" aria-labelledby="catalog-tab">
-      <div class="throw-filters"><label class="throw-search"><span class="visually-hidden">Search throws</span><i data-lucide="search"></i><input id="throw-search" type="search" placeholder="Search Japanese or English name" autocomplete="off" /></label><label>Group<select id="throw-group" aria-label="Throw group"></select></label><label>Named rank requirements<select id="throw-rank" aria-label="Throw rank"></select></label></div>
+      <div class="throw-filters"><label class="throw-search"><span class="visually-hidden">Search throws</span><i data-lucide="search"></i><input id="throw-search" type="search" placeholder="Search Japanese or English name" autocomplete="off" /></label><label>Group<select id="throw-group" aria-label="Throw group"></select></label><label>Target rank<select id="throw-rank" aria-label="Throw rank"></select></label></div>
       <div class="throw-results-heading"><output id="throw-result-count"></output><button id="throw-clear" class="text-command" hidden><i data-lucide="rotate-ccw"></i>Clear filters</button></div>
       <div class="throw-browser"><div><div id="throw-results" class="throw-results" role="group" aria-label="Throwing techniques"></div><div id="throw-empty" class="throw-empty" hidden><h3>No matching throws</h3><button id="throw-empty-reset" class="outline-button">Clear filters</button></div></div><aside id="throw-detail" class="throw-detail" aria-label="Technique details"></aside></div>
     </div>
     <div id="throw-practice" role="tabpanel" aria-labelledby="practice-tab" hidden>
-      <div class="practice-heading"><label>Rank<select id="practice-rank" aria-label="Practice rank"></select></label><output id="practice-progress"></output><button id="practice-clear" class="text-command"><i data-lucide="rotate-ccw"></i>Clear checks</button></div>
+      <div class="practice-heading"><label>Target rank<select id="practice-rank" aria-label="Practice rank"></select></label><output id="practice-progress"></output><button id="practice-clear" class="text-command" title="Clear checks for the selected rank and all lower ranks"><i data-lucide="rotate-ccw"></i>Clear checks</button></div>
       <h3 id="practice-title"></h3><a id="practice-source" class="source-link" target="_blank" rel="noopener"></a>
       <div id="practice-requirements"></div><p class="practice-note">Practice record only. All promotions must be approved by a Wichita Judo Sensei.</p>
     </div>`;
@@ -205,7 +206,7 @@ export function createThrowGuide({
         label.append(node("small", entry.detail ?? entry.subtitle));
         const count =
           state.mode === "practice"
-            ? entry.requirements.length
+            ? getPracticeRanks(entry.id).reduce((total, rank) => total + rank.requirements.length, 0)
             : (entry.throws?.length ?? throwingTechniques.length);
         button.append(
           node("span", undefined, `chapter-marker ${entry.color ?? "blue"}`),
@@ -320,6 +321,10 @@ export function createThrowGuide({
           node("strong", technique.name),
           node("small", technique.translation),
         );
+        if (technique.ranks.length) {
+          const ranks = technique.ranks.map((id) => practiceRanks.find((rank) => rank.id === id).title);
+          text.append(node("small", ranks.join(", "), "throw-row-ranks"));
+        }
         const group = throwGroups.find((entry) => entry.id === technique.group);
         button.append(
           node(
@@ -350,8 +355,8 @@ export function createThrowGuide({
     renderDetail(results.find((technique) => technique.id === state.selected));
   }
 
-  function practiceChecks() {
-    const value = storage.read(`throws:checks:${state.practiceRank}`, []);
+  function practiceChecks(rankId) {
+    const value = storage.read(`throws:checks:${rankId}`, []);
     return new Set(
       Array.isArray(value)
         ? value.filter((item) => typeof item === "string")
@@ -359,60 +364,74 @@ export function createThrowGuide({
     );
   }
 
-  function updateProgress(rank, checks) {
-    const count = rank.requirements.filter((entry) =>
-      checks.has(entry.text),
-    ).length;
+  function updateProgress() {
+    let count = 0;
+    let total = 0;
+    for (const rank of getPracticeRanks(state.practiceRank)) {
+      const checks = practiceChecks(rank.id);
+      count += rank.requirements.filter((entry) => checks.has(entry.text)).length;
+      total += rank.requirements.length;
+    }
     find("practice-progress").textContent =
-      `${count} / ${rank.requirements.length} practiced`;
+      `${count} / ${total} practiced`;
     find("practice-clear").disabled = count === 0;
+  }
+
+  function practiceRow(requirement, rank) {
+    const row = node("div", undefined, "practice-row");
+    row.dataset.rank = rank.id;
+    const label = node("label");
+    const input = node("input");
+    input.type = "checkbox";
+    input.checked = practiceChecks(rank.id).has(requirement.text);
+    input.addEventListener("change", () => {
+      const checks = practiceChecks(rank.id);
+      if (input.checked) checks.add(requirement.text);
+      else checks.delete(requirement.text);
+      storage.write(`throws:checks:${rank.id}`, [...checks]);
+      updateProgress();
+    });
+    label.append(input, node("span", requirement.text));
+    const sourceRank = externalLink(rank.title, `${guideUrl}#page=${requirement.page}`);
+    sourceRank.classList.add("practice-rank-label");
+    sourceRank.id = `practice-source-${rank.id}-${rank.requirements.indexOf(requirement)}`;
+    input.setAttribute("aria-describedby", sourceRank.id);
+    sourceRank.title = `${rank.title} requirement - PDF page ${requirement.page}`;
+    row.append(label, sourceRank);
+    const technique = matchingTechnique(requirement);
+    if (technique) {
+      const view = node("button", undefined, "icon-button");
+      view.setAttribute("aria-label", `View ${technique.name}`);
+      view.title = `View ${technique.name}`;
+      view.append(icon("chevron-right"));
+      view.addEventListener("click", () => {
+        Object.assign(state, {
+          mode: "catalog",
+          query: "",
+          group: "all",
+          rank: state.practiceRank,
+          selected: technique.id,
+        });
+        render();
+      });
+      row.append(view);
+    }
+    return row;
   }
 
   function renderPractice() {
     const rank = practiceRanks.find((entry) => entry.id === state.practiceRank);
-    const checks = practiceChecks();
     find("practice-rank").value = rank.id;
-    find("practice-title").textContent = `${rank.title} - ${rank.detail}`;
+    find("practice-title").textContent = `${rank.title} and below - ${rank.detail}`;
     find("practice-source").textContent =
       `Senior Student Guide - PDF page ${rank.page}`;
     find("practice-source").href = `${guideUrl}#page=${rank.page}`;
     find("practice-requirements").replaceChildren(
-      ...rank.requirements.map((requirement) => {
-        const row = node("div", undefined, "practice-row");
-        const label = node("label");
-        const input = node("input");
-        input.type = "checkbox";
-        input.checked = checks.has(requirement.text);
-        input.addEventListener("change", () => {
-          if (input.checked) checks.add(requirement.text);
-          else checks.delete(requirement.text);
-          storage.write(`throws:checks:${rank.id}`, [...checks]);
-          updateProgress(rank, checks);
-        });
-        label.append(input, node("span", requirement.text));
-        row.append(label);
-        const technique = matchingTechnique(requirement);
-        if (technique) {
-          const view = node("button", undefined, "icon-button");
-          view.setAttribute("aria-label", `View ${technique.name}`);
-          view.title = `View ${technique.name}`;
-          view.append(icon("chevron-right"));
-          view.addEventListener("click", () => {
-            Object.assign(state, {
-              mode: "catalog",
-              query: "",
-              group: "all",
-              rank: rank.id,
-              selected: technique.id,
-            });
-            render();
-          });
-          row.append(view);
-        }
-        return row;
-      }),
+      ...getPracticeRanks(rank.id).flatMap((sourceRank) =>
+        sourceRank.requirements.map((requirement) => practiceRow(requirement, sourceRank)),
+      ),
     );
-    updateProgress(rank, checks);
+    updateProgress();
   }
 
   function render() {
@@ -479,7 +498,7 @@ export function createThrowGuide({
   find("throw-clear").addEventListener("click", resetFilters);
   find("throw-empty-reset").addEventListener("click", resetFilters);
   find("practice-clear").addEventListener("click", () => {
-    storage.write(`throws:checks:${state.practiceRank}`, []);
+    for (const rank of getPracticeRanks(state.practiceRank)) storage.write(`throws:checks:${rank.id}`, []);
     renderPractice();
     createIcons({ icons });
   });
