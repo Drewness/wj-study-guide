@@ -27,9 +27,13 @@ Each task has a **Reset** button beside its reference PDF link. A confirmation e
 
 Both PDFs and the handbook renderer's fonts, character maps, and image decoders are served locally. The prepare scripts copy the decoder assets from installed dependencies before development and production builds. Google Fonts supplies the interface fonts, with local font fallbacks when unavailable.
 
+## Content Editor
+
+Run `npm run content:edit` to open the local Content Manager, normally at `http://127.0.0.1:5174/`. It supports documents, vocabulary/pronunciations, questions and answer choices, throws, curriculum groups, and rank requirements. Edits are reviewed and validated before saving to [content/library.json](content/library.json), with local backups and stable IDs. PDF uploads include text extraction and optional local OCR; imports do not automatically replace curated answers. The editor is separate from the public build. See [content/README.md](content/README.md) for the review and GitHub publishing workflow.
+
 ## Study Content
 
-The checked-in extraction is in [src/study-content.js](src/study-content.js), with its native HTML renderer in [src/study-guide.js](src/study-guide.js). Every source PDF page is represented. Text was extracted locally using Tesseract OCR and checked against the rendered scans, particularly technique lists, two-column vocabulary tables, point values, and time requirements. Reading the app does not require OCR software.
+The reviewed extraction is stored in [content/library.json](content/library.json), exposed through [src/study-content.js](src/study-content.js), with its native HTML renderer in [src/study-guide.js](src/study-guide.js). Text was extracted locally using Tesseract OCR and checked against the rendered scans, particularly technique lists, two-column vocabulary tables, point values, and time requirements. Reading the app does not require OCR software.
 
 To repeat the raw extraction, install Tesseract with English language data and make `tesseract` available on `PATH` (or set `TESSERACT_PATH` to its executable), then run:
 
@@ -72,7 +76,7 @@ The verifier checks both the exact normalized technique title and official chann
 | Nikyu       |        136 |                  32 |   168 |
 | Ikkyu       |        166 |                  35 |   201 |
 
-[src/practice-test.js](src/practice-test.js) presents one question at a time. New tests default to **Multiple choice where suitable**: currently 171 questions have four single-answer choices, 15 unordered-list questions use multi-select checkboxes, three rank/counting questions use ordered selections, and 12 demonstration or insufficient-distractor questions remain written. This includes English-definition choices for Shintai and Debana, whose language columns are reversed in the source. **Written answers** is also available for an entirely written test. Both formats use the same rank coverage and question counts.
+[src/practice-test.js](src/practice-test.js) presents one question at a time. New tests default to **Multiple choice where suitable**: currently 173 questions have four single-answer choices, 15 unordered-list questions use multi-select checkboxes, three rank/counting questions use ordered selections, and 10 demonstration or insufficient-distractor questions remain written. This includes English-definition choices for Shintai and Debana, whose language columns are reversed in the source. Left and Right use Hidari, Migi, Soto, and Uchi as their four choices. Untouched saved Left/Right questions in mixed tests gain choices on reload; written drafts, revealed answers, and explicitly written tests are preserved. **Written answers** is also available for an entirely written test. Both formats use the same rank coverage and question counts.
 
 [src/practice-test-choices.js](src/practice-test-choices.js) curates related distractor groups: uniform parts, ranks, body parts, technique families, commands, people, dates, and other guide topics. For example, Obi is paired only with alternatives from Uwagi, Zubon, Sode, and Eri. Single-answer questions get three distinct incorrect options and one correct option; accepted synonyms are excluded from distractors. Both distractor selection and answer order are shuffled for a fresh test, retake, or retry. Choices and selections are saved with the attempt, so navigating or reloading never reshuffles them. Existing written answers are preserved rather than discarded.
 

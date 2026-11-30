@@ -1,5 +1,6 @@
 import { createIcons, ChevronLeft, ChevronRight } from "lucide";
 import { studySections, studySource } from "./study-content.js";
+import { getSourceUrl } from "./content-sources.js";
 
 function node(tag, text, className) {
   const result = document.createElement(tag);
@@ -100,7 +101,7 @@ export function createStudyGuide({ container, chapters, sourceUrl, storage }) {
   container.innerHTML = `
     <header class="study-heading">
       <div><p class="section-label">SENIOR STUDENT GUIDE</p><h2 id="study-section-title"></h2><p id="study-section-detail"></p></div>
-      <span class="study-edition">${studySource.version}</span>
+      <span class="study-edition"></span>
     </header>
     <div id="study-content"></div>
     <nav class="study-pagination" aria-label="Study sections">
@@ -108,6 +109,7 @@ export function createStudyGuide({ container, chapters, sourceUrl, storage }) {
       <output id="study-position"></output>
       <button id="study-next" class="outline-button" aria-label="Next section"><span>Next</span><i data-lucide="chevron-right"></i></button>
     </nav>`;
+  container.querySelector(".study-edition").textContent = studySource.version;
   let currentId = storage.read("study:section", null);
   if (!studySections.some((section) => section.id === currentId)) {
     const oldPage = Number(storage.read("guide:page", 1));
@@ -130,7 +132,7 @@ export function createStudyGuide({ container, chapters, sourceUrl, storage }) {
     for (const page of section.pages) {
       const group = node("div", undefined, "study-source-page");
       group.dataset.sourcePage = page.number;
-      group.append(sourceLink(sourceUrl, page.number));
+      group.append(sourceLink(page.sourceId ? getSourceUrl(page.sourceId) : sourceUrl, page.number));
       for (const block of page.blocks) group.append(contentBlock(block));
       if (page.note) group.append(node("p", page.note, "source-note"));
       content.append(group);

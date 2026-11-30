@@ -6,12 +6,16 @@
   "scripts": {
     "predev": "node scripts/prepare-pdf.mjs",
     "dev": "vite --host 0.0.0.0",
-    "prebuild": "node scripts/prepare-pdf.mjs",
+    "prebuild": "node scripts/validate-content.mjs && node scripts/prepare-pdf.mjs",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "playwright test"
+    "test": "playwright test",
+    "content:edit": "node scripts/content-editor.mjs",
+    "precontent:edit": "node scripts/prepare-pdf.mjs",
+    "content:check": "node scripts/validate-content.mjs"
   },
   "dependencies": {
+    "ajv": "^8.20.0",
     "lucide": "^0.468.0",
     "pdfjs-dist": "^6.2.108"
   },

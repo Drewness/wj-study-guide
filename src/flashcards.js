@@ -1,6 +1,8 @@
 import { createIcons, ChevronLeft, ChevronRight, Shuffle, BookOpen } from "lucide";
 import { testRanks } from "./practice-test-content.js";
 import { getFlashcards, getPronunciation, shuffleFlashcards } from "./flashcards-content.js";
+import library from "../content/library.json" with { type: "json" };
+import { getSourceUrl } from "./content-sources.js";
 
 const icons = { ChevronLeft, ChevronRight, Shuffle, BookOpen };
 
@@ -116,14 +118,15 @@ export function createFlashcards({ container, chapters, sourceUrl, storage }) {
   };
   let cards = getFlashcards(state.rank);
   const ids = new Set(cards.map((card) => card.id));
-  const savedOrder = Array.isArray(saved?.order) ? saved.order.filter((id) => id !== "ikkyu:general:18:1:3") : [];
-  const validOrder = savedOrder.length === ids.size && new Set(savedOrder).size === ids.size && savedOrder.every((id) => ids.has(id));
-  state.order = validOrder ? savedOrder : cards.map((card) => card.id);
+  const savedOrder = Array.isArray(saved?.order) ? saved.order.filter((id) => !library.retiredQuestionIds.includes(id)) : [];
+  const savedIds = new Set(savedOrder);
+  const validOrder = savedOrder.length > 0 && savedIds.size === savedOrder.length && savedOrder.every((id) => ids.has(id));
+  state.order = validOrder ? [...savedOrder, ...cards.filter((card) => !savedIds.has(card.id)).map((card) => card.id)] : cards.map((card) => card.id);
   if (validOrder && Number.isInteger(saved.index)) {
     const retainedIndex = state.order.indexOf(saved.order[saved.index]);
     state.index = retainedIndex >= 0 ? retainedIndex : Math.min(Math.max(saved.index, 0), state.order.length - 1);
   }
-  if (!validOrder || saved?.order?.[saved.index] === "ikkyu:general:18:1:3") state.flipped = false;
+  if (!validOrder || library.retiredQuestionIds.includes(saved?.order?.[saved.index])) state.flipped = false;
   for (const rank of testRanks) {
     const option = node("option", `${rank.title} - ${rank.detail.replace("Senior ", "")}`);
     option.value = rank.id;
@@ -177,7 +180,7 @@ export function createFlashcards({ container, chapters, sourceUrl, storage }) {
     find("cards-action").textContent = state.flipped ? "Show question" : "Show answer";
     find("cards-face").classList.toggle("flipped", state.flipped);
     find("cards-face").setAttribute("aria-label", state.flipped ? `Answer: ${answer}. Show question` : `${question}. Show answer`);
-    find("cards-source").href = `${sourceUrl}#page=${card.page}`;
+    find("cards-source").href = `${getSourceUrl(card.sourceId)}#page=${card.page}`;
     find("cards-source").textContent = `Student Guide - PDF page ${card.page}`;
     find("cards-source").hidden = !state.flipped;
     find("cards-note").textContent = card.sourceNote ?? "";

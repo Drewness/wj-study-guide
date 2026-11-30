@@ -1,0 +1,3777 @@
+{
+  "schemaVersion": 1,
+  "documents": [
+    {
+      "id": "guide",
+      "file": "WJ-Student-Guide.pdf",
+      "title": "Senior Student Guide Book",
+      "version": "Version 1 - October 7, 2026",
+      "pageCount": 20
+    },
+    {
+      "id": "handbook",
+      "file": "WJtudent-handbook112026.pdf",
+      "title": "Student Handbook",
+      "version": "2026",
+      "pageCount": 74
+    }
+  ],
+  "studySource": {
+    "file": "WJ-Student-Guide.pdf",
+    "title": "Senior Student Guide Book",
+    "subtitle": "with Rank Requirements and Testing Manual",
+    "version": "Version 1 - October 7, 2026",
+    "pageCount": 20
+  },
+  "studySections": [
+    {
+      "id": "overview",
+      "title": "Cover & contents",
+      "color": "cover",
+      "detail": "Senior Student Guide Book",
+      "pages": [
+        {
+          "number": 1,
+          "blocks": [
+            {
+              "heading": "Student Handbook",
+              "paragraphs": [
+                "Wichita Judo",
+                "This Senior Student Guide Book belongs to:"
+              ],
+              "fields": [
+                "Student name"
+              ]
+            }
+          ],
+          "sourceId": "guide"
+        },
+        {
+          "number": 2,
+          "blocks": [
+            {
+              "heading": "Senior Student Guide Book",
+              "paragraphs": [
+                "with Rank Requirements and Testing Manual",
+                "Version 1 - October 7, 2026"
+              ]
+            },
+            {
+              "heading": "Table of Contents",
+              "columns": [
+                "Section",
+                "Printed page"
+              ],
+              "rows": [
+                [
+                  "Wichita Judo Rules",
+                  "2"
+                ],
+                [
+                  "Points System",
+                  "4"
+                ],
+                [
+                  "Rokyu - Senior Yellow Belt",
+                  "7"
+                ],
+                [
+                  "Gokyu - Senior Orange Belt",
+                  "9"
+                ],
+                [
+                  "Yonkyu - Senior Green Belt",
+                  "11"
+                ],
+                [
+                  "Sankyu - Senior 3rd Degree Brown Belt",
+                  "13"
+                ],
+                [
+                  "Nikyu - Senior 2nd Degree Brown Belt",
+                  "15"
+                ],
+                [
+                  "Ikkyu - Senior 1st Degree Brown Belt",
+                  "18"
+                ]
+              ]
+            }
+          ],
+          "note": "The table of contents above preserves the printed page numbers. Source links use the actual PDF page positions.",
+          "sourceId": "guide"
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "title": "Wichita Judo rules",
+      "color": "rules",
+      "detail": "Bowing, etiquette & conduct",
+      "pages": [
+        {
+          "number": 3,
+          "blocks": [
+            {
+              "heading": "Wichita Judo Rules",
+              "ordered": true,
+              "items": [
+                "Bow when entering or leaving the Dojo.",
+                "Bow when stepping on or off the mat.",
+                "Instructors and students bow to each other, in mutual respect, at the opening and closing of class.",
+                "Bow before and after working with a partner in class.",
+                "Bow to your opponent before and after a match in contest.",
+                "Bow when accepting an award. Take the award with both hands as you bow.",
+                "Bow to a Sensei as he or she enters the Dojo.",
+                "Bow whenever you wish to give a demonstration of respect.",
+                "Bows should be performed with respect and humility. They should be slow and measured, and never hurried."
+              ]
+            },
+            {
+              "heading": "Dojo Etiquette",
+              "ordered": true,
+              "items": [
+                "Strive to always be on time.",
+                "Wear a Judo gi (not a jiu jitsu gi).",
+                "If you are late, wait by the mat to be signaled on.",
+                "No non-Judo activity is to take place during class time.",
+                "No food, drink, or chewing of gum is allowed on the mat.",
+                "No practicing of Judo skills and techniques without permission of the instructor.",
+                "Spills are to be cleaned immediately. Trash should be placed in the proper container.",
+                "Blood must be cleaned up immediately using proper procedures and materials.",
+                "No talking while Sensei or Sempai are instructing or lecturing.",
+                "Always turn away from Shomen and Black Belts to adjust your gi.",
+                "Do not walk between people at any time during class. Walk around - this is a safety issue.",
+                "Do not leave the mat without Sensei's permission.",
+                "No jewelry. Including body piercings.",
+                "Keep fingernails and toenails trimmed.",
+                "If someone gets hurt, inform Sensei. Unless you are medically trained, don't try to help.",
+                "Be a good uke.",
+                "Always address Black Belts as Sensei.",
+                "New students and guests should always have a partner to work with.",
+                "Students are to sit in proper fashion when resting or listening to an instructor - sit in Anza or Seiza.",
+                "Seek to help each other. Be responsible for your safety and that of others.",
+                "Never talk while in line-up. Stand still.",
+                "Arrive at class on time and mentally prepared for class. Strive to never miss practice.",
+                "Never leave the mat or Dojo without the permission of the instructor.",
+                "Always treat your fellow Judo players with respect and dignity, and avoid all horseplay, which disturbs or bothers fellow Judo players."
+              ]
+            }
+          ],
+          "sourceId": "guide"
+        },
+        {
+          "number": 4,
+          "blocks": [
+            {
+              "heading": "Behavior Outside the Dojo - Respect and Honor Are Very Important",
+              "ordered": true,
+              "items": [
+                "Judo is to be practiced only in the Dojo under the guidance of a qualified Judo Instructor. Your Judo skills should never be used outside of the Dojo except in legitimate self-defense situations. Do not attempt to impress your friends with your Judo skills. Do not demonstrate Judo in public unless it is part of a club activity or unless you have received prior permission from your Judo Instructor.",
+                "Judo techniques should not be taught to anyone unless they are under the guidance of a qualified Judo Instructor."
+              ]
+            },
+            {
+              "heading": "Behavior When Visiting Another Club",
+              "ordered": true,
+              "items": [
+                "Remove your shoes before entering a Dojo.",
+                "Introduce yourself and ask permission from the instructor to participate in class before changing into your Gi.",
+                "Be attentive. Never argue or disagree with the way techniques are taught or presented.",
+                "Do not show off.",
+                "Make sure you follow the Wichita Judo rules and regulations on bowing. Some clubs do not require bowing - no one will take offense if you bow and they do not.",
+                "Follow the rules and regulations of the Dojo you are visiting.",
+                "Always thank the club members you worked with for sharing and working with you.",
+                "Thank the instructor(s) for allowing you to participate."
+              ]
+            }
+          ],
+          "sourceId": "guide"
+        }
+      ]
+    },
+    {
+      "id": "points",
+      "title": "Points system",
+      "color": "points",
+      "detail": "Points, time in grade & testing",
+      "pages": [
+        {
+          "number": 5,
+          "blocks": [
+            {
+              "heading": "Points and Time in Grade",
+              "items": [
+                "Please note that you are responsible for maintaining your own competition record.",
+                "Time in grade and points requirements are minimums.",
+                "All promotions must be approved by a Wichita Judo Sensei.",
+                "Points and time in grade accumulated reset to zero after each promotion.",
+                "You may be tested on all items on your list. Be prepared to demonstrate all techniques.",
+                "You must score at least 75% on the written exam to be eligible for promotion.",
+                "Practical tests will be scored out of 4 (0 = failing, 1 = poor, 2 = fair, 3 = good, 4 = excellent). You need to average at least 3 to be eligible for promotion."
+              ]
+            },
+            {
+              "heading": "How to Earn Points - Winning Your Matches",
+              "columns": [
+                "Achievement",
+                "Points Awarded"
+              ],
+              "rows": [
+                [
+                  "Defeat a player of the same rank",
+                  "1 point"
+                ],
+                [
+                  "Defeat a player 1 rank higher (Kyu or Dan)",
+                  "1.5 points"
+                ],
+                [
+                  "Defeat a player 2 ranks higher",
+                  "2 points"
+                ],
+                [
+                  "Defeat a player 3 or more ranks higher",
+                  "3 points"
+                ]
+              ]
+            },
+            {
+              "heading": "Helping at a Tournament",
+              "columns": [
+                "Achievement",
+                "Points Awarded"
+              ],
+              "rows": [
+                [
+                  "Keep score at a tournament",
+                  "1 point"
+                ],
+                [
+                  "Referee at a tournament",
+                  "1.5 points"
+                ],
+                [
+                  "Tournament director",
+                  "3 points"
+                ]
+              ]
+            },
+            {
+              "heading": "Placing in Kata Competitions",
+              "columns": [
+                "Achievement",
+                "Points Awarded"
+              ],
+              "rows": [
+                [
+                  "Enter a local kata tournament",
+                  "1 point"
+                ],
+                [
+                  "Enter a national kata tournament",
+                  "2 points"
+                ],
+                [
+                  "Enter an international kata tournament",
+                  "3 points"
+                ],
+                [
+                  "Kata 1st place",
+                  "3 points"
+                ],
+                [
+                  "Kata 2nd place",
+                  "2 points"
+                ],
+                [
+                  "Kata 3rd place",
+                  "1 point"
+                ]
+              ]
+            }
+          ],
+          "sourceId": "guide"
+        },
+        {
+          "number": 6,
+          "blocks": [
+            {
+              "heading": "Miscellaneous",
+              "columns": [
+                "Achievement",
+                "Points Awarded"
+              ],
+              "rows": [
+                [
+                  "Being an uke for a test",
+                  "2"
+                ],
+                [
+                  "Helping at the dojo",
+                  "2"
+                ],
+                [
+                  "Attending additional class (ex: Saturday ne waza class - good for one time a month)",
+                  "1"
+                ],
+                [
+                  "Attend judo seminar or clinic",
+                  "1"
+                ],
+                [
+                  "Marking attendance on the app",
+                  "2"
+                ]
+              ]
+            },
+            {
+              "heading": "Senior Point Requirements",
+              "columns": [
+                "Rank",
+                "Minimum Points"
+              ],
+              "rows": [
+                [
+                  "Rokyu (Yellow Belt)",
+                  "10 points"
+                ],
+                [
+                  "Gokyu (Orange Belt)",
+                  "15 points"
+                ],
+                [
+                  "Yonkyu (Green Belt)",
+                  "20 points"
+                ],
+                [
+                  "Sankyu (3rd Degree Brown Belt)",
+                  "30 points"
+                ],
+                [
+                  "Nikyu (2nd Degree Brown Belt)",
+                  "30 points"
+                ],
+                [
+                  "Ikkyu (1st Degree Brown Belt)",
+                  "30 points"
+                ],
+                [
+                  "Shodan and above",
+                  "See USA Judo points requirements"
+                ]
+              ]
+            },
+            {
+              "heading": "Time in Grade Requirements",
+              "columns": [
+                "Rank",
+                "Minimum Time"
+              ],
+              "rows": [
+                [
+                  "Rokyu",
+                  "3 months"
+                ],
+                [
+                  "Gokyu",
+                  "3 months (6 months total in Judo)"
+                ],
+                [
+                  "Yonkyu",
+                  "6 months (12 months total in Judo)"
+                ],
+                [
+                  "Sankyu",
+                  "12 months (24 months total in Judo)"
+                ],
+                [
+                  "Nikyu",
+                  "12 months (36 months total in Judo)"
+                ],
+                [
+                  "Ikkyu",
+                  "12 months (48 months total in Judo)"
+                ],
+                [
+                  "Shodan and above",
+                  "See USA Judo time in grade requirements"
+                ]
+              ],
+              "paragraphs": [
+                "Promotion tests will be held a minimum of three times per year; February, June, and October. Batsugun (merit promotions) between tests are possible for outstanding performances. Time in grade is generally a minimum standard - you may or may not be eligible to test at these intervals. Time in grade is measured from the date of last promotion. When you are selected for testing, you must attend two pre test classes in order to test."
+              ]
+            },
+            {
+              "heading": "Other Requirements",
+              "paragraphs": []
+            }
+          ],
+          "note": "Source discrepancy: this table gives Ikkyu 12 months (48 total), while the promotion record on PDF page 19 gives 18 months (54 total). Both are retained as printed; confirm the current requirement with Sensei. The Other Requirements heading has no text beneath it in the source.",
+          "sourceId": "guide"
+        }
+      ]
+    },
+    {
+      "id": "rokyu",
+      "title": "Rokyu",
+      "color": "yellow",
+      "detail": "Senior Yellow Belt",
+      "pages": [
+        {
+          "number": 7,
+          "blocks": [
+            {
+              "heading": "Tachi Waza - Standing Techniques",
+              "items": [
+                "O Soto Gari - Major Outside Reap",
+                "O Goshi - Major Hip Throw",
+                "Ippon Seoi Nage - One-Armed Shoulder Throw",
+                "Seoi Nage - Shoulder Throw",
+                "O Uchi Gari - Major Inside Reap",
+                "Uki Goshi - Floating Hip"
+              ],
+              "requirementIds": [
+                "O Soto Gari - Major Outside Reap",
+                "O Goshi - Major Hip Throw",
+                "Ippon Seoi Nage - One-Armed Shoulder Throw",
+                "Seoi Nage - Shoulder Throw",
+                "O Uchi Gari - Major Inside Reap",
+                "Uki Goshi - Floating Hip"
+              ],
+              "techniqueIds": [
+                "osotogari",
+                "ogoshi",
+                "ipponseoinage",
+                "seoinage",
+                "ouchigari",
+                "ukigoshi"
+              ]
+            },
+            {
+              "heading": "Ne Waza / Katame Waza - Holding Techniques",
+              "items": [
+                "Kesa Gatame - Scarf Hold",
+                "Kuzure Kesa Gatame - Modified Scarf Hold",
+                "Kata Gatame - Shoulder Hold",
+                "Uphill Turn Escape from kesa gatame",
+                "Bridge and Roll Escape from kesa gatame",
+                "Bulldog turn over",
+                "Bullfighters turn over"
+              ]
+            },
+            {
+              "heading": "Shime Waza - Choking Techniques",
+              "items": [
+                "Okuri Eri Jime - Sliding Lapel Choke"
+              ]
+            },
+            {
+              "heading": "Ukemi Waza - Falling Techniques",
+              "items": [
+                "Zempo Kaiten Ukemi - Forward Rolling Break falls",
+                "Yoko Ukemi - Side Falls",
+                "Ushiro Ukemi - Back Falls",
+                "Mae Ukemi - Front Falls"
+              ]
+            },
+            {
+              "heading": "Vocabulary",
+              "columns": [
+                "English",
+                "Japanese"
+              ],
+              "rows": [
+                [
+                  "Attention",
+                  "Kyotsuke"
+                ],
+                [
+                  "Bow",
+                  "Rei"
+                ],
+                [
+                  "Begin",
+                  "Hajime"
+                ],
+                [
+                  "Stop",
+                  "Matte"
+                ],
+                [
+                  "Practice Hall / Judo School",
+                  "Dojo"
+                ],
+                [
+                  "Judo Instructor",
+                  "Sensei"
+                ],
+                [
+                  "Sitting on Knees",
+                  "Seiza"
+                ],
+                [
+                  "Sitting Cross Legged",
+                  "Anza"
+                ],
+                [
+                  "Follow Foot Walking",
+                  "Tsugi Ashi"
+                ],
+                [
+                  "Normal Walking",
+                  "Ayumi Ashi"
+                ],
+                [
+                  "Judo Uniform",
+                  "Judogi"
+                ],
+                [
+                  "Judo Player",
+                  "Judoka"
+                ],
+                [
+                  "Person Performing Technique",
+                  "Tori"
+                ],
+                [
+                  "Person Receiving Technique",
+                  "Uke"
+                ],
+                [
+                  "Left",
+                  "Hidari"
+                ],
+                [
+                  "Falling Methods",
+                  "Ukemi"
+                ],
+                [
+                  "Back Falls",
+                  "Ushiro Ukemi"
+                ],
+                [
+                  "Forward Rolling Falls",
+                  "Zempo Kaiten Ukemi"
+                ],
+                [
+                  "Free Practice or Sparring",
+                  "Randori"
+                ],
+                [
+                  "Form Practice",
+                  "Kata"
+                ],
+                [
+                  "Tournament",
+                  "Shiai"
+                ],
+                [
+                  "Judo Mats",
+                  "Tatame"
+                ],
+                [
+                  "Hold-down",
+                  "Osae Komi"
+                ],
+                [
+                  "Hold-down Broken",
+                  "Toketa"
+                ],
+                [
+                  "One Point",
+                  "Ippon"
+                ],
+                [
+                  "Half Point",
+                  "Waza-ari"
+                ],
+                [
+                  "Quarter Point/Advantage",
+                  "Yuko"
+                ],
+                [
+                  "That is All",
+                  "Sore Made"
+                ],
+                [
+                  "Sixth Class (Kyu) Judo Rank",
+                  "Rokyu"
+                ],
+                [
+                  "Right",
+                  "Migi"
+                ]
+              ],
+              "vocabularyIds": [
+                "rokyu:vocabulary:7:4:0",
+                "rokyu:vocabulary:7:4:1",
+                "rokyu:vocabulary:7:4:2",
+                "rokyu:vocabulary:7:4:3",
+                "rokyu:vocabulary:7:4:4",
+                "rokyu:vocabulary:7:4:5",
+                "rokyu:vocabulary:7:4:6",
+                "rokyu:vocabulary:7:4:7",
+                "rokyu:vocabulary:7:4:8",
+                "rokyu:vocabulary:7:4:9",
+                "rokyu:vocabulary:7:4:10",
+                "rokyu:vocabulary:7:4:11",
+                "rokyu:vocabulary:7:4:12",
+                "rokyu:vocabulary:7:4:13",
+                "rokyu:vocabulary:7:4:14",
+                "rokyu:vocabulary:7:4:15",
+                "rokyu:vocabulary:7:4:16",
+                "rokyu:vocabulary:7:4:17",
+                "rokyu:vocabulary:7:4:18",
+                "rokyu:vocabulary:7:4:19",
+                "rokyu:vocabulary:7:4:20",
+                "rokyu:vocabulary:7:4:21",
+                "rokyu:vocabulary:7:4:22",
+                "rokyu:vocabulary:7:4:23",
+                "rokyu:vocabulary:7:4:24",
+                "rokyu:vocabulary:7:4:25",
+                "rokyu:vocabulary:7:4:26",
+                "rokyu:vocabulary:7:4:27",
+                "rokyu:vocabulary:7:4:28",
+                "rokyu:vocabulary:7:4:29"
+              ]
+            }
+          ],
+          "note": "The source reverses these terms. The entries above have been corrected: Left is Hidari and Right is Migi. The PDF also says \"Slide Foot Walking\"; the app uses \"Follow Foot Walking\" for Tsugi Ashi.",
+          "sourceId": "guide"
+        },
+        {
+          "number": 8,
+          "blocks": [
+            {
+              "heading": "General Information",
+              "questions": [
+                [
+                  1,
+                  "Who was the founder of Judo?",
+                  "Jigoro Kano"
+                ],
+                [
+                  2,
+                  "What was the name of the Judo school he founded?",
+                  "The Kodokan"
+                ],
+                [
+                  3,
+                  "What was the date of the founding of Judo?",
+                  "1882"
+                ],
+                [
+                  4,
+                  "What was unarmed combat called in Japan before Judo?",
+                  "Jujutsu"
+                ],
+                [
+                  5,
+                  "How many years had martial arts been practiced in Japan before Judo?",
+                  "About 600 to 1,000 years"
+                ],
+                [
+                  6,
+                  "Name the three parts of a Judo throw in Japanese and English.",
+                  "Kuzushi - Off-Balance; Tsukuri - Entrance; Kake - Execution"
+                ],
+                [
+                  7,
+                  "What are the ordinal numbers from one to ten in Japanese?",
+                  "Ichi (1), Ni (2), San (3), Shi (4), Go (5), Roku (6), Shichi (7), Hachi (8), Kyu (9), Jyu (10)"
+                ],
+                [
+                  8,
+                  "Name three parts of unarmed combat.",
+                  "Nage Waza / Throwing\nKatame Waza / Grappling\nAtemi Waza / Striking"
+                ]
+              ],
+              "questionIds": [
+                "rokyu:general:8:0:0",
+                "rokyu:general:8:0:1",
+                "rokyu:general:8:0:2",
+                "rokyu:general:8:0:3",
+                "rokyu:general:8:0:4",
+                "rokyu:general:8:0:5",
+                "rokyu:general:8:0:6",
+                "rokyu:general:8:0:7"
+              ]
+            }
+          ],
+          "sourceId": "guide"
+        }
+      ]
+    },
+    {
+      "id": "gokyu",
+      "title": "Gokyu",
+      "color": "orange",
+      "detail": "Senior Orange Belt",
+      "pages": [
+        {
+          "number": 9,
+          "blocks": [
+            {
+              "heading": "Tachi Waza - Standing Techniques",
+              "items": [
+                "Koshi Guruma - Hip Wheel - Headlock Hip Throw",
+                "Sase Tsuri Komi Ashi - Lifting Pulling Propping Ankle",
+                "Hiza Guruma - Knee Wheel",
+                "De Ashi Harai - Advancing Foot Sweep",
+                "Okuri Ashi Harai - Sliding Foot Sweep",
+                "Tani Otoshi - Valley Drop"
+              ],
+              "requirementIds": [
+                "Koshi Guruma - Hip Wheel - Headlock Hip Throw",
+                "Sase Tsuri Komi Ashi - Lifting Pulling Propping Ankle",
+                "Hiza Guruma - Knee Wheel",
+                "De Ashi Harai - Advancing Foot Sweep",
+                "Okuri Ashi Harai - Sliding Foot Sweep",
+                "Tani Otoshi - Valley Drop"
+              ],
+              "techniqueIds": [
+                "koshiguruma",
+                "sasaetsurikomiashi",
+                "hizaguruma",
+                "deashiharai",
+                "okuriashiharai",
+                "taniotoshi"
+              ]
+            },
+            {
+              "heading": "Ne Waza / Katame Waza - Holding Techniques",
+              "items": [
+                "Tate Shiho Gatame - Straddle Four Corner Hold",
+                "Kuzure Tate Shiho Gatame - Modified Four Corner Hold",
+                "Kami Shiho Gatame - Upper Four Corner Hold",
+                "Kuzure Kami Shiho Gatame - Modified Upper Four Corners Hold",
+                "Tate Shiho Gatame Escape - Bridge and roll",
+                "Kami Shiho Gatame Escape - Pendulum Swing Escape",
+                "Makikomi Turtle Defense"
+              ]
+            },
+            {
+              "heading": "Shime Waza - Choking Techniques",
+              "items": [
+                "Nami Juji Jime - Normal Cross Choke",
+                "Gyaku Juji Jime - Reverse Cross Choke"
+              ]
+            },
+            {
+              "heading": "Vocabulary",
+              "columns": [
+                "English",
+                "Japanese"
+              ],
+              "rows": [
+                [
+                  "Minor Penalty",
+                  "Shido"
+                ],
+                [
+                  "Disqualification",
+                  "Hansokumake"
+                ],
+                [
+                  "Decision",
+                  "Hantai"
+                ],
+                [
+                  "Don't Move",
+                  "Sono Mama"
+                ],
+                [
+                  "Continue",
+                  "Yoshi"
+                ],
+                [
+                  "Fundamental Natural Position",
+                  "Shizen Hontai"
+                ],
+                [
+                  "Fundamental Defensive Position",
+                  "Jigo Hontai"
+                ],
+                [
+                  "Off Balance",
+                  "Kuzushi"
+                ],
+                [
+                  "Entry into a Throw",
+                  "Tsukuri"
+                ],
+                [
+                  "Execution of a Throw",
+                  "Kake"
+                ],
+                [
+                  "Throwing Techniques",
+                  "Nage Waza"
+                ],
+                [
+                  "Fifth Class (Kyu) Judo Rank",
+                  "Gokyu"
+                ],
+                [
+                  "Yes",
+                  "Hai"
+                ],
+                [
+                  "Please",
+                  "Onegaishimasu"
+                ],
+                [
+                  "Hand",
+                  "Te"
+                ],
+                [
+                  "Hand Techniques",
+                  "Te Waza"
+                ],
+                [
+                  "Foot",
+                  "Ashi"
+                ],
+                [
+                  "Foot Techniques",
+                  "Ashi Waza"
+                ],
+                [
+                  "Big or Major",
+                  "O"
+                ],
+                [
+                  "Small or Minor",
+                  "Ko"
+                ],
+                [
+                  "Hip",
+                  "Goshi or Koshi"
+                ],
+                [
+                  "Hip Techniques",
+                  "Koshi Waza"
+                ],
+                [
+                  "Outside",
+                  "Soto"
+                ],
+                [
+                  "Inside",
+                  "Uchi"
+                ],
+                [
+                  "Internal Force or Energy",
+                  "Ki"
+                ],
+                [
+                  "Shout to Gather Inner Strength",
+                  "Kiai"
+                ],
+                [
+                  "No",
+                  "Iie"
+                ],
+                [
+                  "Thank you",
+                  "Domo arigatou gozaimasu"
+                ]
+              ],
+              "vocabularyIds": [
+                "gokyu:vocabulary:9:3:0",
+                "gokyu:vocabulary:9:3:1",
+                "gokyu:vocabulary:9:3:2",
+                "gokyu:vocabulary:9:3:3",
+                "gokyu:vocabulary:9:3:4",
+                "gokyu:vocabulary:9:3:5",
+                "gokyu:vocabulary:9:3:6",
+                "gokyu:vocabulary:9:3:7",
+                "gokyu:vocabulary:9:3:8",
+                "gokyu:vocabulary:9:3:9",
+                "gokyu:vocabulary:9:3:10",
+                "gokyu:vocabulary:9:3:11",
+                "gokyu:vocabulary:9:3:12",
+                "gokyu:vocabulary:9:3:13",
+                "gokyu:vocabulary:9:3:14",
+                "gokyu:vocabulary:9:3:15",
+                "gokyu:vocabulary:9:3:16",
+                "gokyu:vocabulary:9:3:17",
+                "gokyu:vocabulary:9:3:18",
+                "gokyu:vocabulary:9:3:19",
+                "gokyu:vocabulary:9:3:20",
+                "gokyu:vocabulary:9:3:21",
+                "gokyu:vocabulary:9:3:22",
+                "gokyu:vocabulary:9:3:23",
+                "gokyu:vocabulary:9:3:24",
+                "gokyu:vocabulary:9:3:25",
+                "gokyu:vocabulary:9:3:26",
+                "gokyu:vocabulary:9:3:27"
+              ]
+            }
+          ],
+          "sourceId": "guide"
+        },
+        {
+          "number": 10,
+          "blocks": [
+            {
+              "heading": "General Information",
+              "questions": [
+                [
+                  1,
+                  "Name the two divisions of throwing techniques in Judo.",
+                  "Tachi Waza (standing) and Sutemi Waza (sacrifice)"
+                ],
+                [
+                  2,
+                  "Name the two division of sacrifice techniques",
+                  "Ma sutemi waza (back sacrifice) and Yoko sutemi waza (side sacrifice)"
+                ],
+                [
+                  3,
+                  "",
+                  ""
+                ],
+                [
+                  4,
+                  "Name the three divisions of ground techniques in Judo.",
+                  "Osaekomi Waza (Hold-down Techniques), Shime Waza (Choking Techniques), Kansetsu Waza (Arm-Locking Techniques)"
+                ],
+                [
+                  5,
+                  "What two styles of Jujutsu did Dr. Kano study and refine to create Judo?",
+                  "Tenshin Shinyo Ryu and Kito Ryu"
+                ]
+              ],
+              "questionIds": [
+                "gokyu:general:10:0:0",
+                "gokyu:general:10:0:1",
+                "gokyu:general:10:0:2",
+                "gokyu:general:10:0:3",
+                "gokyu:general:10:0:4"
+              ]
+            }
+          ],
+          "note": "Question 3 is blank in the source.",
+          "sourceId": "guide"
+        }
+      ]
+    },
+    {
+      "id": "yonkyu",
+      "title": "Yonkyu",
+      "color": "green",
+      "detail": "Senior Green Belt",
+      "pages": [
+        {
+          "number": 11,
+          "blocks": [
+            {
+              "heading": "Tachi Waza - Standing Techniques",
+              "items": [
+                "Ko Uchi Gari - Minor Inside Reap",
+                "Harai Goshi - Sweeping Hip Throw",
+                "Tai Otoshi - Body Drop",
+                "Sode Tsuri Komi Goshi - Sleeve Lifting Pulling Hip",
+                "Tsuri Goshi - Pulling Hip Throw",
+                "Ko Soto Gari - Small Outside Sweep",
+                "Teach one forward throw"
+              ],
+              "requirementIds": [
+                "Ko Uchi Gari - Minor Inside Reap",
+                "Harai Goshi - Sweeping Hip Throw",
+                "Tai Otoshi - Body Drop",
+                "Sode Tsuri Komi Goshi - Sleeve Lifting Pulling Hip",
+                "Tsuri Goshi - Pulling Hip Throw",
+                "Ko Soto Gari - Small Outside Sweep",
+                "Teach one forward throw"
+              ],
+              "techniqueIds": [
+                "kouchigari",
+                "haraigoshi",
+                "taiotoshi",
+                "sodetsurikomigoshi",
+                "tsurigoshi",
+                "kosotogari",
+                ""
+              ]
+            },
+            {
+              "heading": "Ne Waza / Katame Waza - Holding Techniques",
+              "items": [
+                "Yoko Shiho Gatame - Side Four Corner Hold",
+                "Kuzure Yoko Shiho Gatame - Modified Four Corner Hold",
+                "Yoko Shiho Gatame Leg entanglement escape",
+                "Kuzure Yoko Shiho ghost escape",
+                "Teach one pin"
+              ]
+            },
+            {
+              "heading": "Shime Waza - Choking Techniques",
+              "items": [
+                "Kata Te Jime - One Hand Choke",
+                "Hadaka Jime - Naked Choke",
+                "Kataha Jime - Single Wing Choke"
+              ]
+            },
+            {
+              "heading": "Kansetsu Waza - Arm-Locking Techniques",
+              "items": [
+                "Ude Garami Upwards - Upwards Bent Armlock",
+                "Ude Garami Downwards - Downwards Bent Armlock",
+                "Ude Hishigi Juji Gatame - Cross Arm Lock"
+              ]
+            },
+            {
+              "heading": "Vocabulary",
+              "columns": [
+                "English",
+                "Japanese"
+              ],
+              "rows": [
+                [
+                  "Martial Arts",
+                  "Budo"
+                ],
+                [
+                  "Knee",
+                  "Hiza"
+                ],
+                [
+                  "Kneeling Bow",
+                  "Zarei"
+                ],
+                [
+                  "Standing Bow",
+                  "Ritsurei"
+                ],
+                [
+                  "Choke",
+                  "Shime/Jime"
+                ],
+                [
+                  "Choking Techniques",
+                  "Shime Waza"
+                ],
+                [
+                  "Lock or Hold",
+                  "Gatame"
+                ],
+                [
+                  "The Way",
+                  "Do"
+                ],
+                [
+                  "Gentle Way",
+                  "Judo"
+                ],
+                [
+                  "Gentle Arts",
+                  "Jujutsu"
+                ],
+                [
+                  "Favorite Technique",
+                  "Tokui Waza"
+                ],
+                [
+                  "Wheel",
+                  "Guruma"
+                ],
+                [
+                  "Side",
+                  "Yoko or Shiho"
+                ],
+                [
+                  "Holding Techniques",
+                  "Osaekomi Waza"
+                ],
+                [
+                  "Techniques From a Supine Position",
+                  "Newaza"
+                ],
+                [
+                  "Joint Locking Techniques",
+                  "Kansetsu Waza"
+                ],
+                [
+                  "Class of Belt Ranks Below Black Belt",
+                  "Kyu"
+                ],
+                [
+                  "Degree in the Black Belt Ranks",
+                  "Dan"
+                ],
+                [
+                  "Holder of any Black Belt Rank",
+                  "Yudansha"
+                ],
+                [
+                  "Holder of any Rank Below Black Belt",
+                  "Mudansha"
+                ],
+                [
+                  "Black Belt Association",
+                  "Yudanshakai"
+                ],
+                [
+                  "Repetitive Attack Practice without Throwing",
+                  "Uchi Komi"
+                ]
+              ],
+              "vocabularyIds": [
+                "yonkyu:vocabulary:11:4:0",
+                "yonkyu:vocabulary:11:4:1",
+                "yonkyu:vocabulary:11:4:2",
+                "yonkyu:vocabulary:11:4:3",
+                "yonkyu:vocabulary:11:4:4",
+                "yonkyu:vocabulary:11:4:5",
+                "yonkyu:vocabulary:11:4:6",
+                "yonkyu:vocabulary:11:4:7",
+                "yonkyu:vocabulary:11:4:8",
+                "yonkyu:vocabulary:11:4:9",
+                "yonkyu:vocabulary:11:4:10",
+                "yonkyu:vocabulary:11:4:11",
+                "yonkyu:vocabulary:11:4:12",
+                "yonkyu:vocabulary:11:4:13",
+                "yonkyu:vocabulary:11:4:14",
+                "yonkyu:vocabulary:11:4:15",
+                "yonkyu:vocabulary:11:4:16",
+                "yonkyu:vocabulary:11:4:17",
+                "yonkyu:vocabulary:11:4:18",
+                "yonkyu:vocabulary:11:4:19",
+                "yonkyu:vocabulary:11:4:20",
+                "yonkyu:vocabulary:11:4:21"
+              ]
+            }
+          ],
+          "sourceId": "guide"
+        },
+        {
+          "number": 12,
+          "blocks": [
+            {
+              "heading": "Vocabulary (continued)",
+              "columns": [
+                "English",
+                "Japanese"
+              ],
+              "rows": [
+                [
+                  "Way of the Warrior",
+                  "Bushido"
+                ],
+                [
+                  "Fourth Class (kyu) Judo Rank",
+                  "Yonkyu"
+                ],
+                [
+                  "Repetitive Throwing Practice without Resistance",
+                  "Nage Komi"
+                ],
+                [
+                  "Formal Eight Directions of Off-Balancing",
+                  "Happo No Kuzushi"
+                ]
+              ],
+              "vocabularyIds": [
+                "yonkyu:vocabulary:12:0:0",
+                "yonkyu:vocabulary:12:0:1",
+                "yonkyu:vocabulary:12:0:2",
+                "yonkyu:vocabulary:12:0:3"
+              ]
+            },
+            {
+              "heading": "General Information",
+              "questions": [
+                [
+                  1,
+                  "What is the ultimate goal of Judo as defined by Dr. Kano?",
+                  "The harmonious development and eventual perfection of the human character."
+                ],
+                [
+                  2,
+                  "Name the Four Heavenly Lords of Judo.",
+                  "1) Shiro Saigo 2) Tsunejiro Tomita 3) Sakujiro Yokoyama 4) Yoshitsugu Yamishita"
+                ],
+                [
+                  3,
+                  "What are the two principles of Judo as defined by Dr. Kano?",
+                  "Jita Kyoei (Mutual Benefit and Welfare); Seiryoku Zenyo (Maximum Efficiency)"
+                ],
+                [
+                  4,
+                  "Who is the only female 10th degree?",
+                  "Keiko Fukuda"
+                ],
+                [
+                  5,
+                  "What year was Judo introduced into the Olympics for women?",
+                  "1992"
+                ],
+                [
+                  6,
+                  "What is the name of your judo organization?",
+                  "USA Judo"
+                ],
+                [
+                  7,
+                  "What year was judo in the Olympics?",
+                  "1964"
+                ]
+              ],
+              "questionIds": [
+                "yonkyu:general:12:1:0",
+                "yonkyu:general:12:1:1",
+                "yonkyu:general:12:1:2",
+                "yonkyu:general:12:1:3",
+                "yonkyu:general:12:1:4",
+                "yonkyu:general:12:1:5",
+                "yonkyu:general:12:1:6"
+              ]
+            }
+          ],
+          "sourceId": "guide"
+        }
+      ]
+    },
+    {
+      "id": "sankyu",
+      "title": "Sankyu",
+      "color": "brown",
+      "detail": "Senior 3rd Degree Brown Belt",
+      "pages": [
+        {
+          "number": 13,
+          "blocks": [
+            {
+              "heading": "Tachi Waza - Standing Techniques",
+              "items": [
+                "Hane Goshi - Spring Hip Throw",
+                "Kosoto Gake - Minor Outer Hook",
+                "Yoko Wakare - Side Separation",
+                "Daki Wakare - Rear Trunk Turn Over",
+                "Combo Throws #1",
+                "Combo Throws #2",
+                "Combo Throw to pin #1",
+                "Combo Throw to pin #2",
+                "Teach one forward throw",
+                "Teach one side or rear throw"
+              ],
+              "requirementIds": [
+                "Hane Goshi - Spring Hip Throw",
+                "Kosoto Gake - Minor Outer Hook",
+                "Yoko Wakare - Side Separation",
+                "Daki Wakare - Rear Trunk Turn Over",
+                "Combo Throws #1",
+                "Combo Throws #2",
+                "Combo Throw to pin #1",
+                "Combo Throw to pin #2",
+                "Teach one forward throw",
+                "Teach one side or rear throw"
+              ],
+              "techniqueIds": [
+                "hanegoshi",
+                "kosotogake",
+                "yokowakare",
+                "dakiwakare",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "heading": "Ne Waza / Katame Waza - Holding Techniques",
+              "items": [
+                "Uki Gatame - Floating Hold",
+                "Uki Gatame escape",
+                "Teach one pin and escape"
+              ]
+            },
+            {
+              "heading": "Shime Waza - Choking Techniques",
+              "items": [
+                "Jikoku Jime - Hell Strangle",
+                "Teach one choke and choke defense"
+              ]
+            },
+            {
+              "heading": "Kansetsu Waza - Arm-Locking Techniques",
+              "items": [
+                "Ude Hishigi Ude Gatame - Straight Arm Lock",
+                "Ude Hishigi Waki Gatame - Arm-Pit Arm Lock",
+                ""
+              ]
+            },
+            {
+              "heading": "Nage No Kata",
+              "items": [
+                "First two sets of Nage No Kata - Te Waza and Koshi Waza"
+              ],
+              "requirementIds": [
+                "First two sets of Nage No Kata - Te Waza and Koshi Waza"
+              ],
+              "techniqueIds": [
+                ""
+              ]
+            },
+            {
+              "heading": "Vocabulary",
+              "columns": [
+                "English",
+                "Japanese"
+              ],
+              "rows": [
+                [
+                  "Third Class (Kyu) Judo Rank",
+                  "Sankyu"
+                ],
+                [
+                  "Second Class (Kyu) Judo Rank",
+                  "Nikyu"
+                ],
+                [
+                  "First Class (Kyu) Judo Rank",
+                  "Ikkyu"
+                ],
+                [
+                  "Meditate",
+                  "Mokuso"
+                ],
+                [
+                  "Judo Uniform Belt",
+                  "Obi"
+                ],
+                [
+                  "Judo Uniform Jacket",
+                  "Uwagi"
+                ],
+                [
+                  "Judo Uniform Pants",
+                  "Zubon"
+                ],
+                [
+                  "Judo Uniform Sleeve",
+                  "Sode"
+                ],
+                [
+                  "Judo Uniform Lapel",
+                  "Eri"
+                ],
+                [
+                  "Normal",
+                  "Nami"
+                ],
+                [
+                  "Reverse",
+                  "Gyaku"
+                ],
+                [
+                  "Cross",
+                  "Juji"
+                ],
+                [
+                  "Arm",
+                  "Ude"
+                ],
+                [
+                  "Exercises in General",
+                  "Taiso"
+                ],
+                [
+                  "Warm-up Exercises in Judo",
+                  "Junbi Undo"
+                ],
+                [
+                  "Cool-down Exercises in Judo",
+                  "Shumatsu Undo"
+                ],
+                [
+                  "Variation of a Technique",
+                  "Kuzure"
+                ],
+                [
+                  "Counter Technique",
+                  "Kaeshi Waza"
+                ],
+                [
+                  "Four Corners (as in pins)",
+                  "Shiho"
+                ],
+                [
+                  "Forms of Gripping an Opponent",
+                  "Kumi Kata"
+                ],
+                [
+                  "The Basic Syllabus of Judo",
+                  "Gokyo No Waza"
+                ],
+                [
+                  "Newly Certified Throwing Techniques",
+                  "Shinmesho No Waza"
+                ],
+                [
+                  "Instantaneous Promotion",
+                  "Batsugun"
+                ],
+                [
+                  "Throwing From a Standing Position",
+                  "Tachi Waza"
+                ],
+                [
+                  "Sacrifice Techniques",
+                  "Sutemi Waza"
+                ],
+                [
+                  "Back Falling Sacrifice Throws",
+                  "Ma Sutemi Waza"
+                ]
+              ],
+              "vocabularyIds": [
+                "sankyu:vocabulary:13:5:0",
+                "sankyu:vocabulary:13:5:1",
+                "sankyu:vocabulary:13:5:2",
+                "sankyu:vocabulary:13:5:3",
+                "sankyu:vocabulary:13:5:4",
+                "sankyu:vocabulary:13:5:5",
+                "sankyu:vocabulary:13:5:6",
+                "sankyu:vocabulary:13:5:7",
+                "sankyu:vocabulary:13:5:8",
+                "sankyu:vocabulary:13:5:9",
+                "sankyu:vocabulary:13:5:10",
+                "sankyu:vocabulary:13:5:11",
+                "sankyu:vocabulary:13:5:12",
+                "sankyu:vocabulary:13:5:13",
+                "sankyu:vocabulary:13:5:14",
+                "sankyu:vocabulary:13:5:15",
+                "sankyu:vocabulary:13:5:16",
+                "sankyu:vocabulary:13:5:17",
+                "sankyu:vocabulary:13:5:18",
+                "sankyu:vocabulary:13:5:19",
+                "sankyu:vocabulary:13:5:20",
+                "sankyu:vocabulary:13:5:21",
+                "sankyu:vocabulary:13:5:22",
+                "sankyu:vocabulary:13:5:23",
+                "sankyu:vocabulary:13:5:24",
+                "sankyu:vocabulary:13:5:25"
+              ]
+            }
+          ],
+          "sourceId": "guide"
+        },
+        {
+          "number": 14,
+          "blocks": [
+            {
+              "heading": "Vocabulary (continued)",
+              "columns": [
+                "English",
+                "Japanese"
+              ],
+              "rows": [
+                [
+                  "Armpit",
+                  "Wake"
+                ],
+                [
+                  "I Surrender",
+                  "Maitta"
+                ],
+                [
+                  "Shintai",
+                  "Body movement/locomotion"
+                ],
+                [
+                  "Side Falling Sacrifice Throws",
+                  "Yoko Sutemi Waza"
+                ],
+                [
+                  "Striking Techniques to Vital Areas",
+                  "Atemi Waza"
+                ],
+                [
+                  "Debana",
+                  "The instant an opportunity for attack appears"
+                ]
+              ],
+              "vocabularyIds": [
+                "sankyu:vocabulary:14:0:0",
+                "sankyu:vocabulary:14:0:1",
+                "sankyu:vocabulary:14:0:2",
+                "sankyu:vocabulary:14:0:3",
+                "sankyu:vocabulary:14:0:4",
+                "sankyu:vocabulary:14:0:5"
+              ]
+            },
+            {
+              "heading": "General Information",
+              "questions": [
+                [
+                  1,
+                  "Who was the first American woman to win a gold medal at the World Championships, and in what year?",
+                  "Annmarie Burns (1984)"
+                ],
+                [
+                  2,
+                  "List three American Olympic Medalist.",
+                  "1.\n2.\n3."
+                ],
+                [
+                  3,
+                  "Who was the first American to win a gold medal at the Olympics, and in what year?",
+                  "Kayla Harrison (2012)"
+                ],
+                [
+                  4,
+                  "What are the five divisions of Nage No Kata in Japanese and English?",
+                  "Te Waza (Hand Techniques), Koshi Waza (Hip Techniques), Ashi Waza (Foot Techniques), Ma Sutemi Waza (Rear Sacrifice Techniques), Yoko Sutemi Waza (Side Sacrifice Techniques)"
+                ],
+                [
+                  5,
+                  "Name the six Kyu ranks and belts from highest to lowest.",
+                  "Ikkyu - 1st Degree Brown; Nikyu - 2nd Degree Brown; Sankyu - 3rd Degree Brown; Yonkyu - Green; Gokyu - Orange; Rokyu - Yellow"
+                ],
+                [
+                  6,
+                  "What are the four sides of the dojo called?",
+                  "1. Kamiza - upper seat\n2. Shimoiza - lower seat\n3. Joseki - upper seat\n4. Shimoseki - lower side"
+                ],
+                [
+                  2,
+                  "Name another uniform used to practice judo? Kano Sensei wore one frequently.",
+                  "Hakama"
+                ]
+              ],
+              "questionIds": [
+                "sankyu:general:14:1:0",
+                "sankyu:general:14:1:1",
+                "sankyu:general:14:1:2",
+                "sankyu:general:14:1:3",
+                "sankyu:general:14:1:4",
+                "sankyu:general:14:1:5",
+                "sankyu:general:14:1:6"
+              ]
+            }
+          ],
+          "note": "The source leaves the three Olympic medalist answers blank, repeats question number 2, and reverses the language columns for Shintai and Debana. These are retained as printed.",
+          "sourceId": "guide"
+        }
+      ]
+    },
+    {
+      "id": "nikyu",
+      "title": "Nikyu",
+      "color": "brown",
+      "detail": "Senior 2nd Degree Brown Belt",
+      "pages": [
+        {
+          "number": 15,
+          "blocks": [
+            {
+              "heading": "Tachi Waza - Standing Techniques",
+              "items": [
+                "Sumi Otoshi - Corner Drop",
+                "Osoto Guruma - Major Outer Wheel",
+                "Any Makikomi x 1",
+                "Combo Throws #1",
+                "Combo Throws #2",
+                "Combo Throw to pin #1",
+                "Combo Throw to pin #2",
+                "Teach one rear throw",
+                "Teach one sacrifice throw"
+              ],
+              "requirementIds": [
+                "Sumi Otoshi - Corner Drop",
+                "Osoto Guruma - Major Outer Wheel",
+                "Any Makikomi x 1",
+                "Combo Throws #1",
+                "Combo Throws #2",
+                "Combo Throw to pin #1",
+                "Combo Throw to pin #2",
+                "Teach one rear throw",
+                "Teach one sacrifice throw"
+              ],
+              "techniqueIds": [
+                "sumiotoshi",
+                "osotoguruma",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "heading": "Katame Waza - Holding Techniques",
+              "items": [
+                "Makura Kesa Gatame - Pillow Scarf Hold",
+                "Makura Kesa Gatame Escape",
+                "Sankakyu Gatame - Triangle Hold",
+                "Throw to pin escape #1",
+                "Throw to pin escape #2"
+              ]
+            },
+            {
+              "heading": "Shime Waza - Choking Techniques",
+              "items": [
+                "Sankakyu Jime - Triangle Choke",
+                "Sankakyu Jime - Escape",
+                "Teach one choke and defense"
+              ]
+            },
+            {
+              "heading": "Kansetsu Waza - Arm-Locking Techniques",
+              "items": [
+                "Sankakyu Garami - Triangular Arm Lock",
+                "Sankakyu Garami Escape",
+                "Teach one arm bar"
+              ]
+            },
+            {
+              "heading": "Nage No Kata",
+              "items": [
+                "First three sets of Nage No Kata - Te Waza, Koshi Waza, and Ashi Waza"
+              ],
+              "requirementIds": [
+                "First three sets of Nage No Kata - Te Waza, Koshi Waza, and Ashi Waza"
+              ],
+              "techniqueIds": [
+                ""
+              ]
+            },
+            {
+              "heading": "Vocabulary",
+              "columns": [
+                "English",
+                "Japanese"
+              ],
+              "rows": [
+                [
+                  "1st Degree Black Belt",
+                  "Shodan"
+                ],
+                [
+                  "2nd Degree Black Belt",
+                  "Nidan"
+                ],
+                [
+                  "3rd Degree Black Belt",
+                  "Sandan"
+                ],
+                [
+                  "4th Degree Black Belt",
+                  "Yondan"
+                ],
+                [
+                  "5th Degree Black Belt",
+                  "Godan"
+                ],
+                [
+                  "6th Degree Black Belt",
+                  "Rokudan"
+                ],
+                [
+                  "7th Degree Black Belt",
+                  "Shichidan"
+                ],
+                [
+                  "8th Degree Black Belt",
+                  "Hachidan"
+                ],
+                [
+                  "9th Degree Black Belt",
+                  "Kudan"
+                ],
+                [
+                  "10th Degree Black Belt",
+                  "Judan"
+                ],
+                [
+                  "12th Degree Black Belt (Only Held by Dr. Kano)",
+                  "Junidan"
+                ],
+                [
+                  "Master Instructor",
+                  "Shihan"
+                ],
+                [
+                  "Formal Forms of Throwing",
+                  "Nage No Kata"
+                ],
+                [
+                  "Formal Forms of Grappling",
+                  "Katame No Kata"
+                ],
+                [
+                  "Formal Forms of Gentleness",
+                  "Ju No Kata"
+                ],
+                [
+                  "Formal Forms of Self-Defense",
+                  "Goshinjitsu No Kata"
+                ],
+                [
+                  "Formal Forms of Self-Defense for Women",
+                  "Joshi Goshinho Kata"
+                ],
+                [
+                  "Formal Forms of Decision",
+                  "Kimi No Kata"
+                ],
+                [
+                  "Ancient Forms",
+                  "Koshiki No Kata"
+                ],
+                [
+                  "Forms of Five",
+                  "Itsutsu No Kata"
+                ]
+              ],
+              "vocabularyIds": [
+                "nikyu:vocabulary:15:5:0",
+                "nikyu:vocabulary:15:5:1",
+                "nikyu:vocabulary:15:5:2",
+                "nikyu:vocabulary:15:5:3",
+                "nikyu:vocabulary:15:5:4",
+                "nikyu:vocabulary:15:5:5",
+                "nikyu:vocabulary:15:5:6",
+                "nikyu:vocabulary:15:5:7",
+                "nikyu:vocabulary:15:5:8",
+                "nikyu:vocabulary:15:5:9",
+                "nikyu:vocabulary:15:5:10",
+                "nikyu:vocabulary:15:5:11",
+                "nikyu:vocabulary:15:5:12",
+                "nikyu:vocabulary:15:5:13",
+                "nikyu:vocabulary:15:5:14",
+                "nikyu:vocabulary:15:5:15",
+                "nikyu:vocabulary:15:5:16",
+                "nikyu:vocabulary:15:5:17",
+                "nikyu:vocabulary:15:5:18",
+                "nikyu:vocabulary:15:5:19"
+              ]
+            }
+          ],
+          "sourceId": "guide"
+        },
+        {
+          "number": 16,
+          "blocks": [
+            {
+              "heading": "General Information",
+              "questions": [
+                [
+                  1,
+                  "What other colored belts are some black belts entitled to wear?",
+                  "1st-3rd Dan - Black Belt; 4th-5th Dan - Black and Red Belt; 6th-8th Dan - Red and White Belt; 9th-10th Dan - Red Belt"
+                ],
+                [
+                  2,
+                  "What are the five divisions of Nage No Kata and the techniques that comprise them?",
+                  "Te Waza: Uke Otoshi, Seoi Nage, Kata Guruma. Koshi Waza: Uke Goshi, Harai Goshi, Tsurikomi Goshi. Ashi Waza: Okuri Ashi Harai, Sasae Tsurikomi Ashi, Uchi Mata. Ma Sutemi Waza: Tomoe Nage, Ura Nage, Sumi Gaeshi. Yoko Sutemi Waza: Yoko Gake, Yoko Guruma, Uki Waza"
+                ],
+                [
+                  3,
+                  "What are the three divisions of the Katame No Kata?",
+                  "Katame Waza (Pinning Techniques), Shime Waza (Choking Techniques), Kansetsu Waza (Arm Locking Techniques)"
+                ],
+                [
+                  4,
+                  "What kata is the Maximum Efficiency Physical Fitness Kata?",
+                  "Seiryoko Zenyo Kokumin Taiiku"
+                ],
+                [
+                  1,
+                  "What two types of techniques did Kano Sensei remove from jiujutsu to create judo.",
+                  "Dangerous techniques and those only using muscle."
+                ],
+                [
+                  2,
+                  "Name the 10th dan judoka who earned the nickname \"The God of Judo\"",
+                  "Kyuzo Mifune"
+                ]
+              ],
+              "questionIds": [
+                "nikyu:general:16:0:0",
+                "nikyu:general:16:0:1",
+                "nikyu:general:16:0:2",
+                "nikyu:general:16:0:3",
+                "nikyu:general:16:0:4",
+                "nikyu:general:16:0:5"
+              ]
+            }
+          ],
+          "sourceId": "guide"
+        }
+      ]
+    },
+    {
+      "id": "ikkyu",
+      "title": "Ikkyu",
+      "color": "brown",
+      "detail": "Senior 1st Degree Brown Belt",
+      "pages": [
+        {
+          "number": 17,
+          "blocks": [
+            {
+              "heading": "Tachi Waza - Standing Techniques",
+              "items": [
+                "O Guruma - Major Wheel",
+                "Ashi Guruma - Leg Wheel",
+                "Any Makikomi x 2",
+                "Combo Throws #1",
+                "Combo Throws #2",
+                "Teach one rear throw to a submission",
+                "Teach one sacrifice throw to a submission"
+              ],
+              "requirementIds": [
+                "O Guruma - Major Wheel",
+                "Ashi Guruma - Leg Wheel",
+                "Any Makikomi x 2",
+                "Combo Throws #1",
+                "Combo Throws #2",
+                "Teach one rear throw to a submission",
+                "Teach one sacrifice throw to a submission"
+              ],
+              "techniqueIds": [
+                "oguruma",
+                "ashiguruma",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "heading": "Katame Waza - Holding Techniques",
+              "items": [
+                "Pin escape #1",
+                "Pin escape #2",
+                "Pin escape #3",
+                "Throw to pin escape #1",
+                "Throw to pin escape #2"
+              ]
+            },
+            {
+              "heading": "Shime Waza - Choking Techniques",
+              "items": [
+                "Hadaka Jime - Naked Choke",
+                "Kata Ha Jime - Single Wing Choke",
+                "Defense against backpack hadaka jime"
+              ]
+            },
+            {
+              "heading": "Kansetsu Waza - Arm-Locking Techniques",
+              "items": [
+                "Ude hishigi hiza gatame - Knee arm lock",
+                "Ude hishigi ashi gatame - Leg arm lock",
+                "Ude hishigi hara gatame - stomach arm lock",
+                ""
+              ]
+            },
+            {
+              "heading": "Nage No Kata",
+              "items": [
+                "First four sets of Nage No Kata"
+              ],
+              "requirementIds": [
+                "First four sets of Nage No Kata"
+              ],
+              "techniqueIds": [
+                ""
+              ]
+            },
+            {
+              "heading": "Vocabulary",
+              "columns": [
+                "English",
+                "Japanese"
+              ],
+              "rows": [
+                [
+                  "Win of Any Type",
+                  "Gachi / Kachi"
+                ],
+                [
+                  "Loss of Any Type",
+                  "Make"
+                ],
+                [
+                  "Win by Forfeit or Default Before a Match",
+                  "Fusen Gachi"
+                ],
+                [
+                  "Win by Withdrawal During a Match",
+                  "Kiken Gachi"
+                ],
+                [
+                  "Same Side Gripping (Right vs. Right)",
+                  "Ai Yotsu"
+                ],
+                [
+                  "Opposite Side Gripping (Right vs. Left)",
+                  "Kenka Yotsu"
+                ],
+                [
+                  "Slight Superiority",
+                  "Kinsa"
+                ],
+                [
+                  "\"Winner Stays Up\" Team Contest",
+                  "Kohaku Shiai"
+                ],
+                [
+                  "Single Handed",
+                  "Katate"
+                ],
+                [
+                  "Double Handed",
+                  "Ryote"
+                ],
+                [
+                  "Both Hands",
+                  "Morote"
+                ],
+                [
+                  "Evasive Action",
+                  "Sukashi"
+                ],
+                [
+                  "Body",
+                  "Tai"
+                ],
+                [
+                  "Entangle",
+                  "Garami"
+                ],
+                [
+                  "Referee",
+                  "Shimpan"
+                ],
+                [
+                  "Floating",
+                  "Uki"
+                ]
+              ],
+              "vocabularyIds": [
+                "ikkyu:vocabulary:17:5:0",
+                "ikkyu:vocabulary:17:5:1",
+                "ikkyu:vocabulary:17:5:2",
+                "ikkyu:vocabulary:17:5:3",
+                "ikkyu:vocabulary:17:5:4",
+                "ikkyu:vocabulary:17:5:5",
+                "ikkyu:vocabulary:17:5:6",
+                "ikkyu:vocabulary:17:5:7",
+                "ikkyu:vocabulary:17:5:8",
+                "ikkyu:vocabulary:17:5:9",
+                "ikkyu:vocabulary:17:5:10",
+                "ikkyu:vocabulary:17:5:11",
+                "ikkyu:vocabulary:17:5:12",
+                "ikkyu:vocabulary:17:5:13",
+                "ikkyu:vocabulary:17:5:14",
+                "ikkyu:vocabulary:17:5:15"
+              ]
+            }
+          ],
+          "sourceId": "guide"
+        },
+        {
+          "number": 18,
+          "blocks": [
+            {
+              "heading": "Vocabulary (continued)",
+              "columns": [
+                "English",
+                "Japanese"
+              ],
+              "rows": [
+                [
+                  "Man-for-Man / Elimination Tournament",
+                  "Tentori Shiai"
+                ],
+                [
+                  "Methods of Resuscitation",
+                  "Kappo"
+                ],
+                [
+                  "Contest Area",
+                  "Shiaijo"
+                ],
+                [
+                  "Pulling or Locking Hand",
+                  "Hikite"
+                ],
+                [
+                  "Power or Drawing Hand",
+                  "Tsurite"
+                ],
+                [
+                  "Entry Methods into Groundwork",
+                  "Hairi Kata"
+                ],
+                [
+                  "Judogi Measuring Device",
+                  "Sokuteiki"
+                ],
+                [
+                  "Lift",
+                  "Tsuri"
+                ],
+                [
+                  "Pull",
+                  "Komi"
+                ],
+                [
+                  "Time",
+                  "Jikan"
+                ],
+                [
+                  "Decisiveness",
+                  "Kime"
+                ],
+                [
+                  "To Drop",
+                  "Otoshi"
+                ],
+                [
+                  "Thigh",
+                  "Mata"
+                ],
+                [
+                  "Pivoting",
+                  "Tai Sabaki"
+                ]
+              ],
+              "vocabularyIds": [
+                "ikkyu:vocabulary:18:0:0",
+                "ikkyu:vocabulary:18:0:1",
+                "ikkyu:vocabulary:18:0:2",
+                "ikkyu:vocabulary:18:0:3",
+                "ikkyu:vocabulary:18:0:4",
+                "ikkyu:vocabulary:18:0:5",
+                "ikkyu:vocabulary:18:0:6",
+                "ikkyu:vocabulary:18:0:7",
+                "ikkyu:vocabulary:18:0:8",
+                "ikkyu:vocabulary:18:0:9",
+                "ikkyu:vocabulary:18:0:10",
+                "ikkyu:vocabulary:18:0:11",
+                "ikkyu:vocabulary:18:0:12",
+                "ikkyu:vocabulary:18:0:13"
+              ]
+            },
+            {
+              "heading": "General Information",
+              "questions": [
+                [
+                  1,
+                  "Be able to demonstrate the referee hand signals and calls for:",
+                  "Hajime! - Matte! - Sore Made! - Osae Komi! - Toketa! - Yuko - Waza-ari - Ippon - Shido for Stalling - Shido for False Attack - Shido for Stepping Out of Bounds"
+                ],
+                [
+                  2,
+                  "What are the ordinal numbers between eleven and twenty in Japanese?",
+                  "Ju Ichi (11), Ju Ni (12), Ju San (13), Ju Shi (14), Ju Go (15), Ju Roku (16), Ju Shichi (17), Ju Hachi (18), Ju Kyu (19), Niju (20)"
+                ],
+                [
+                  3,
+                  "What are the three divisions of Katame No Kata and the techniques that comprise them?",
+                  "Katame Waza: Kesa Gatame, Kata Gatame, Kami Shiho Gatame, Yoko Shiho Gatame, Kuzure Kami Shiho Gatame. Shime Waza: Kata Juji Jime, Hadaka Jime, Okuri Eri Jime, Kata Ha Jime, Gyaku Juji Jime. Kansetsu Waza: Ude Garami, Juji Gatame, Ude Gatame, Hiza Gatame, Ashi Garami"
+                ],
+                [
+                  4,
+                  "Tell us about your judo journey.",
+                  ""
+                ]
+              ],
+              "questionIds": [
+                "ikkyu:general:18:1:0",
+                "ikkyu:general:18:1:1",
+                "ikkyu:general:18:1:2",
+                "ikkyu:general:18:1:3"
+              ]
+            }
+          ],
+          "sourceId": "guide"
+        }
+      ]
+    },
+    {
+      "id": "records",
+      "title": "Promotion records",
+      "color": "points",
+      "detail": "Senior ranks & points log",
+      "pages": [
+        {
+          "number": 19,
+          "blocks": [
+            {
+              "heading": "Promotion Points Record - Senior Ranks",
+              "fields": [
+                "Student name",
+                "Date started judo",
+                "Current rank",
+                "Date of last promotion"
+              ]
+            },
+            {
+              "heading": "Rank Requirements & Promotion History",
+              "columns": [
+                "Rank",
+                "Points needed",
+                "Time in grade (minimum)",
+                "Points earned",
+                "Date promoted",
+                "Sensei initials"
+              ],
+              "rows": [
+                [
+                  "Rokyu (Yellow)",
+                  "10",
+                  "3 months",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Gokyu (Orange)",
+                  "15",
+                  "3 months (6 total)",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Yonkyu (Green)",
+                  "20",
+                  "6 months (12 total)",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Sankyu (3rd Brown)",
+                  "30",
+                  "12 months (24 total)",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Nikyu (2nd Brown)",
+                  "30",
+                  "12 months (36 total)",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Ikkyu (1st Brown)",
+                  "30",
+                  "18 months (54 total)",
+                  "",
+                  "",
+                  ""
+                ],
+                [
+                  "Shodan and above",
+                  "See USA Judo",
+                  "See USA Judo",
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "paragraphs": [
+                "Points and time in grade are minimums and reset to zero after each promotion. All promotions must be approved by a Wichita Judo sensei.",
+                "Shodan and above follow USA Judo requirements."
+              ]
+            },
+            {
+              "heading": "How to Earn Points - Winning Your Matches",
+              "columns": [
+                "Achievement",
+                "Points"
+              ],
+              "rows": [
+                [
+                  "Defeat player with same rank",
+                  "1 pt"
+                ],
+                [
+                  "Defeat player 1 rank higher (Kyu or Dan)",
+                  "1.5 pts"
+                ],
+                [
+                  "Defeat player 2 ranks higher",
+                  "2 pts"
+                ],
+                [
+                  "Defeat player 3 or more ranks higher",
+                  "3 pts"
+                ]
+              ]
+            },
+            {
+              "heading": "Helping at a Tournament",
+              "columns": [
+                "Achievement",
+                "Points"
+              ],
+              "rows": [
+                [
+                  "Keep score or bracket at tournament",
+                  "1 pt"
+                ],
+                [
+                  "Referee at tournament",
+                  "1.5 pts"
+                ],
+                [
+                  "Tournament director",
+                  "3 pts"
+                ]
+              ]
+            },
+            {
+              "heading": "Kata Competitions",
+              "columns": [
+                "Achievement",
+                "Points"
+              ],
+              "rows": [
+                [
+                  "Enter a local kata tournament",
+                  "1 pt"
+                ],
+                [
+                  "Enter a national kata tournament",
+                  "2 pts"
+                ],
+                [
+                  "Enter an international kata tournament",
+                  "3 pts"
+                ],
+                [
+                  "Kata 1st place",
+                  "3 pts"
+                ],
+                [
+                  "Kata 2nd place",
+                  "2 pts"
+                ],
+                [
+                  "Kata 3rd place",
+                  "1 pt"
+                ]
+              ],
+              "paragraphs": [
+                "Non-competitive players will have longer time in grade and lower point requirements than competitive players, determined case by case."
+              ]
+            }
+          ],
+          "note": "Source discrepancy: the Ikkyu row here says 18 months (54 total); the main time-in-grade table on PDF page 6 says 12 months (48 total). Confirm with Sensei. Empty record fields are blank in the PDF.",
+          "sourceId": "guide"
+        },
+        {
+          "number": 20,
+          "blocks": [
+            {
+              "heading": "Points Log",
+              "fields": [
+                "Working toward",
+                "Points needed",
+                "Eligible to test"
+              ]
+            },
+            {
+              "heading": "Points Log Entries",
+              "columns": [
+                "Date",
+                "Event / Tournament",
+                "What I did (win, ref, kata, etc.)",
+                "Opponent rank or place",
+                "Points",
+                "Running total",
+                "Sensei initials"
+              ],
+              "rows": [
+                [
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              ],
+              "paragraphs": [
+                "Points reset to zero after each promotion. Start a new log page at your new rank."
+              ]
+            },
+            {
+              "heading": "Wichita Judo",
+              "paragraphs": [
+                "3900 E Harry Street, Suite 500, Wichita, KS 67218",
+                "913-333-2196",
+                "wichitajudo.com"
+              ]
+            }
+          ],
+          "note": "The source points log is an unfilled record sheet. Its field labels and column headings are retained here; no student entries have been added.",
+          "sourceId": "guide"
+        }
+      ]
+    }
+  ],
+  "throwGroups": [
+    {
+      "id": "ikkyo",
+      "title": "Dai Ikkyo",
+      "subtitle": "1st group",
+      "page": 34,
+      "throws": [
+        [
+          "De-ashi-harai",
+          "Advanced foot sweep"
+        ],
+        [
+          "Hiza-guruma",
+          "Knee wheel"
+        ],
+        [
+          "Sasae-tsurikomi-ashi",
+          "Propping-drawing ankle throw"
+        ],
+        [
+          "Uki-goshi",
+          "Floating hip throw"
+        ],
+        [
+          "O-soto-gari",
+          "Major outer reap"
+        ],
+        [
+          "O-goshi",
+          "Major hip throw"
+        ],
+        [
+          "O-uchi-gari",
+          "Major inner reap"
+        ],
+        [
+          "Seoi-nage",
+          "Shoulder throw"
+        ]
+      ],
+      "sourceId": "handbook",
+      "throwIds": [
+        "deashiharai",
+        "hizaguruma",
+        "sasaetsurikomiashi",
+        "ukigoshi",
+        "osotogari",
+        "ogoshi",
+        "ouchigari",
+        "seoinage"
+      ]
+    },
+    {
+      "id": "nikyo",
+      "title": "Dai Nikyo",
+      "subtitle": "2nd group",
+      "page": 34,
+      "throws": [
+        [
+          "Ko-soto-gari",
+          "Minor outer reap"
+        ],
+        [
+          "Ko-uchi-gari",
+          "Minor inner reap"
+        ],
+        [
+          "Koshi-guruma",
+          "Hip wheel"
+        ],
+        [
+          "Tsurikomi-goshi",
+          "Lift-pull hip throw"
+        ],
+        [
+          "Okuri-ashi-harai",
+          "Sliding foot sweep"
+        ],
+        [
+          "Tai-otoshi",
+          "Body drop"
+        ],
+        [
+          "Harai-goshi",
+          "Sweeping hip throw"
+        ],
+        [
+          "Uchi-mata",
+          "Inner-thigh throw"
+        ]
+      ],
+      "sourceId": "handbook",
+      "throwIds": [
+        "kosotogari",
+        "kouchigari",
+        "koshiguruma",
+        "tsurikomigoshi",
+        "okuriashiharai",
+        "taiotoshi",
+        "haraigoshi",
+        "uchimata"
+      ]
+    },
+    {
+      "id": "sankyo",
+      "title": "Dai Sankyo",
+      "subtitle": "3rd group",
+      "page": 34,
+      "throws": [
+        [
+          "Ko-soto-gake",
+          "Minor outer hook"
+        ],
+        [
+          "Tsuri-goshi",
+          "Lifting hip throw"
+        ],
+        [
+          "Yoko-otoshi",
+          "Side drop"
+        ],
+        [
+          "Ashi-guruma",
+          "Leg wheel"
+        ],
+        [
+          "Hane-goshi",
+          "Springing hip throw"
+        ],
+        [
+          "Harai-tsurikomi-ashi",
+          "Lift-pull foot sweep"
+        ],
+        [
+          "Tomoe-nage",
+          "Circle throw"
+        ],
+        [
+          "Kata-guruma",
+          "Shoulder wheel"
+        ]
+      ],
+      "sourceId": "handbook",
+      "throwIds": [
+        "kosotogake",
+        "tsurigoshi",
+        "yokootoshi",
+        "ashiguruma",
+        "hanegoshi",
+        "haraitsurikomiashi",
+        "tomoenage",
+        "kataguruma"
+      ]
+    },
+    {
+      "id": "yonkyo",
+      "title": "Dai Yonkyo",
+      "subtitle": "4th group",
+      "page": 34,
+      "throws": [
+        [
+          "Sumi-gaeshi",
+          "Corner reversal"
+        ],
+        [
+          "Tani-otoshi",
+          "Valley drop"
+        ],
+        [
+          "Hane-makikomi",
+          "Springing wraparound"
+        ],
+        [
+          "Sukui-nage",
+          "Scoop throw"
+        ],
+        [
+          "Utsuri-goshi",
+          "Shifting hip throw"
+        ],
+        [
+          "O-guruma",
+          "Major wheel"
+        ],
+        [
+          "Soto-makikomi",
+          "Outer wraparound"
+        ],
+        [
+          "Uki-otoshi",
+          "Floating drop"
+        ]
+      ],
+      "sourceId": "handbook",
+      "throwIds": [
+        "sumigaeshi",
+        "taniotoshi",
+        "hanemakikomi",
+        "sukuinage",
+        "utsurigoshi",
+        "oguruma",
+        "sotomakikomi",
+        "ukiotoshi"
+      ]
+    },
+    {
+      "id": "gokyo",
+      "title": "Dai Gokyo",
+      "subtitle": "5th group",
+      "page": 34,
+      "throws": [
+        [
+          "O-soto-guruma",
+          "Major outer wheel"
+        ],
+        [
+          "Uki-waza",
+          "Floating technique"
+        ],
+        [
+          "Yoko-wakare",
+          "Side separation"
+        ],
+        [
+          "Yoko-guruma",
+          "Side wheel"
+        ],
+        [
+          "Ushiro-goshi",
+          "Rear hip throw",
+          35
+        ],
+        [
+          "Ura-nage",
+          "Rear throw",
+          35
+        ],
+        [
+          "Sumi-otoshi",
+          "Corner drop",
+          35
+        ],
+        [
+          "Yoko-gake",
+          "Side hook",
+          35
+        ]
+      ],
+      "sourceId": "handbook",
+      "throwIds": [
+        "osotoguruma",
+        "ukiwaza",
+        "yokowakare",
+        "yokoguruma",
+        "ushirogoshi",
+        "uranage",
+        "sumiotoshi",
+        "yokogake"
+      ]
+    },
+    {
+      "id": "habukareta",
+      "title": "Habukareta Waza",
+      "subtitle": "8 preserved throws",
+      "page": 36,
+      "throws": [
+        [
+          "Obi-otoshi",
+          "Belt drop"
+        ],
+        [
+          "Seoi-otoshi",
+          "Shoulder drop"
+        ],
+        [
+          "Yama-arashi",
+          "Mountain storm"
+        ],
+        [
+          "O-soto-otoshi",
+          "Major outer drop"
+        ],
+        [
+          "Daki-wakare",
+          "Embracing separation"
+        ],
+        [
+          "Hikikomi-gaeshi",
+          "Pulling-in reversal"
+        ],
+        [
+          "Tawara-gaeshi",
+          "Rice-bag reversal"
+        ],
+        [
+          "Uchi-makikomi",
+          "Inner wraparound"
+        ]
+      ],
+      "sourceId": "handbook",
+      "throwIds": [
+        "obiotoshi",
+        "seoiotoshi",
+        "yamaarashi",
+        "osotootoshi",
+        "dakiwakare",
+        "hikikomigaeshi",
+        "tawaragaeshi",
+        "uchimakikomi"
+      ]
+    },
+    {
+      "id": "shinmeisho",
+      "title": "Shinmeisho no Waza",
+      "subtitle": "20 newly named throws",
+      "page": 36,
+      "throws": [
+        [
+          "Morote-gari",
+          "Two-handed reap"
+        ],
+        [
+          "Kuchiki-taoshi",
+          "Single-leg takedown"
+        ],
+        [
+          "Kibisu-gaeshi",
+          "One-hand heel reversal"
+        ],
+        [
+          "Uchi-mata-sukashi",
+          "Inner-thigh void throw"
+        ],
+        [
+          "Tsubame-gaeshi",
+          "Swallow counter"
+        ],
+        [
+          "Ko-uchi-gaeshi",
+          "Minor inner reap reversal"
+        ],
+        [
+          "O-uchi-gaeshi",
+          "Major inner reap reversal"
+        ],
+        [
+          "O-soto-gaeshi",
+          "Major outer reap reversal"
+        ],
+        [
+          "Harai-goshi-gaeshi",
+          "Sweeping hip throw counter"
+        ],
+        [
+          "Uchi-mata-gaeshi",
+          "Inner-thigh throw counter"
+        ],
+        [
+          "Hane-goshi-gaeshi",
+          "Springing hip throw counter"
+        ],
+        [
+          "Kani-basami",
+          "Crab (scissors) throw"
+        ],
+        [
+          "O-soto-makikomi",
+          "Major outer wraparound"
+        ],
+        [
+          "Kawazu-gake",
+          "One-leg entanglement"
+        ],
+        [
+          "Harai-makikomi",
+          "Sweeping hip wraparound"
+        ],
+        [
+          "Uchi-mata-makikomi",
+          "Inner-thigh wraparound"
+        ],
+        [
+          "Sode-tsurikomi-goshi",
+          "Sleeve lift-pull hip throw"
+        ],
+        [
+          "Ippon-seoi-nage",
+          "One-arm shoulder throw"
+        ],
+        [
+          "Obi-tori-gaeshi",
+          "Belt-grab reversal"
+        ],
+        [
+          "Ko-uchi-makikomi",
+          "Minor inner wraparound"
+        ]
+      ],
+      "sourceId": "handbook",
+      "throwIds": [
+        "morotegari",
+        "kuchikitaoshi",
+        "kibisugaeshi",
+        "uchimatasukashi",
+        "tsubamegaeshi",
+        "kouchigaeshi",
+        "ouchigaeshi",
+        "osotogaeshi",
+        "haraigoshigaeshi",
+        "uchimatagaeshi",
+        "hanegoshigaeshi",
+        "kanibasami",
+        "osotomakikomi",
+        "kawazugake",
+        "haraimakikomi",
+        "uchimatamakikomi",
+        "sodetsurikomigoshi",
+        "ipponseoinage",
+        "obitorigaeshi",
+        "kouchimakikomi"
+      ]
+    }
+  ],
+  "pronunciations": {
+    "kyotsuke": "KYOH-TSOO-KEH",
+    "rei": "RAY",
+    "hajime": "HA-JEE-MEH",
+    "matte": "MAT-TEH",
+    "dojo": "DOH-JOH",
+    "sensei": "SEN-SAY",
+    "seiza": "SAY-ZAH",
+    "anza": "AHN-ZAH",
+    "tsugi ashi": "SOO-GEE AH-SHEE",
+    "ayumi ashi": "AH-YOO-MEE AH-SHEE",
+    "judogi": "JOO-DOH-GEE",
+    "judoka": "JOO-DOH-KAH",
+    "tori": "TOH-REE",
+    "uke": "OO-KEH",
+    "hidari": "HEE-DAH-REE",
+    "ukemi": "OO-KEH-MEE",
+    "ushiro ukemi": "OO-SHEE-ROH OO-KEH-MEE",
+    "zempo kaiten ukemi": "ZEN-POH KYE-TEN OO-KEH-MEE",
+    "randori": "RAHN-DOH-REE",
+    "kata": "KAH-TAH",
+    "shiai": "SHEE-EYE",
+    "tatame": "TAH-TAH-MEH",
+    "osae komi": "OH-SAH-EH KO-MEE",
+    "toketa": "TOH-KEH-TAH",
+    "ippon": "EEP-PON",
+    "waza-ari": "WAH-ZAH AH-REE",
+    "yuko": "YOO-KOH",
+    "sore made": "SOH-REH MA-DEH",
+    "rokyu": "ROH-KYOO",
+    "migi": "MEE-GEE",
+    "shido": "SHEE-DOH",
+    "hansokumake": "HAN-SOH-KOO-MAH-KEH",
+    "hantai": "HAN-TIE",
+    "sono mama": "SOH-NOH MA-MAH",
+    "yoshi": "YOH-SHEE",
+    "shizen hontai": "SHEE-ZEN HON-TIE",
+    "jigo hontai": "JEE-GOH HON-TIE",
+    "kuzushi": "KOO-ZOO-SHEE",
+    "tsukuri": "TSOO-KOO-REE",
+    "kake": "KAH-KEH",
+    "nage waza": "NAH-GEH WAH-ZAH",
+    "gokyu": "GOH-KYOO",
+    "hai": "HIE",
+    "onegaishimasu": "OH-NEH-GAH-ee-SHEE-MAH-SOO",
+    "te": "TEH",
+    "te waza": "TEH WAH-ZAH",
+    "ashi": "AH-SHEE",
+    "ashi waza": "AH-SHEE WAH-ZAH",
+    "o": "OH",
+    "ko": "KOH",
+    "goshi or koshi": "GOH-SHEE or KO-SHEE",
+    "koshi waza": "KO-SHEE WAH-ZAH",
+    "soto": "SOH-TOH",
+    "uchi": "OO-CHEE",
+    "ki": "KEE",
+    "kiai": "KEE-EYE",
+    "iie": "EE-EH",
+    "domo arigatou gozaimasu": "DOH-MOH AH-REE-GAH-TOH GOH-ZAH-ee-MAH-SOO",
+    "budo": "BOO-DOH",
+    "hiza": "HEE-ZAH",
+    "zarei": "ZAH-REH-ee",
+    "ritsurei": "REET-SOO-RAY",
+    "shime/jime": "SHEE-MEH / JEE-MEH",
+    "shime waza": "SHEE-MEH WAH-ZAH",
+    "gatame": "GAH-TAH-MEH",
+    "do": "DOH",
+    "judo": "JOO-DOH",
+    "jujutsu": "JOO-JOOT-SOO",
+    "tokui waza": "TOH-KOO-ee WAH-ZAH",
+    "guruma": "GOO-ROO-MAH",
+    "yoko or shiho": "YOH-KOH or SHEE-HOH",
+    "osaekomi waza": "OH-SAH-EH-KOH-MEE WAH-ZAH",
+    "newaza": "NEH-WAH-ZAH",
+    "kansetsu waza": "KAN-SEH-TSOO WAH-ZAH",
+    "kyu": "KYOO",
+    "dan": "DAHN",
+    "yudansha": "YOO-DAN-SHAH",
+    "mudansha": "MOO-DAN-SHAH",
+    "yudanshakai": "YOO-DAN-SHAH-KYE",
+    "uchi komi": "OO-CHEE KOH-MEE",
+    "bushido": "BOO-SHEE-DOH",
+    "yonkyu": "YON-KYOO",
+    "nage komi": "NAH-GEH KOH-MEE",
+    "happo no kuzushi": "HAP-POH NOH KOO-ZOO-SHEE",
+    "sankyu": "SAN-KYOO",
+    "nikyu": "NEE-KYOO",
+    "ikkyu": "EEK-KYOO",
+    "mokuso": "MOH-KOO-SOH",
+    "obi": "OH-BEE",
+    "uwagi": "OO-WAH-GEE",
+    "zubon": "ZOO-BON",
+    "sode": "SOH-DEH",
+    "eri": "EH-REE",
+    "nami": "NAH-MEE",
+    "gyaku": "GYAH-KOO",
+    "juji": "JOO-JEE",
+    "ude": "OO-DEH",
+    "taiso": "TIE-SOH",
+    "junbi undo": "JOON-BEE OON-DOH",
+    "shumatsu undo": "SHOO-MAT-SOO OON-DOH",
+    "kuzure": "KOO-ZOO-REH",
+    "kaeshi waza": "KAH-EH-SHEE WAH-ZAH",
+    "shiho": "SHEE-HOH",
+    "kumi kata": "KOO-MEE KAH-TAH",
+    "gokyo no waza": "GOH-KYOH NOH WAH-ZAH",
+    "shinmesho no waza": "SHIN-MEH-SHOH NOH WAH-ZAH",
+    "batsugun": "BAT-SOO-GOON",
+    "tachi waza": "TAH-CHEE WAH-ZAH",
+    "sutemi waza": "SOO-TEH-MEE WAH-ZAH",
+    "ma sutemi waza": "MAH SOO-TEH-MEE WAH-ZAH",
+    "wake": "WAH-KEH",
+    "maitta": "MYE-TAH",
+    "shintai": "",
+    "yoko sutemi waza": "YOH-KOH SOO-TEH-MEE WAH-ZAH",
+    "atemi waza": "AH-TEH-MEE WAH-ZAH",
+    "debana": "",
+    "shodan": "SHOH-DAHN",
+    "nidan": "NEE-DAHN",
+    "sandan": "SAN-DAHN",
+    "yondan": "YON-DAHN",
+    "godan": "GOH-DAHN",
+    "rokudan": "ROH-KOO-DAHN",
+    "shichidan": "SHEE-CHEE-DAHN",
+    "hachidan": "HAH-CHEE-DAHN",
+    "kudan": "KOO-DAHN",
+    "judan": "JOO-DAHN",
+    "junidan": "JOO-NEE-DAHN",
+    "shihan": "SHEE-HAN",
+    "nage no kata": "NAH-GEH NOH KAH-TAH",
+    "katame no kata": "KAH-TAH-MEH NOH KAH-TAH",
+    "ju no kata": "JOO NOH KAH-TAH",
+    "goshinjitsu no kata": "GOH-SHEEN-JEET-SOO NOH KAH-TAH",
+    "joshi goshinho kata": "JOH-SHEE GOH-SHEEN-HOH KAH-TAH",
+    "kimi no kata": "KEE-MEE NOH KAH-TAH",
+    "koshiki no kata": "KOH-SHEE-KEE NOH KAH-TAH",
+    "itsutsu no kata": "EET-SOO-TSOO NOH KAH-TAH",
+    "gachi / kachi": "GAH-CHEE / KAH-CHEE",
+    "make": "MAH-KEH",
+    "fusen gachi": "FOO-SEN GAH-CHEE",
+    "kiken gachi": "KEE-KEN GAH-CHEE",
+    "ai yotsu": "AH-ee YOHT-SOO",
+    "kenka yotsu": "KEN-KAH YOHT-SOO",
+    "kinsa": "KEEN-SAH",
+    "kohaku shiai": "KOH-HAH-KOO SHEE-EYE",
+    "katate": "KAH-TAH-TEH",
+    "ryote": "RYOH-TEH",
+    "morote": "MOH-ROH-TEH",
+    "sukashi": "SOO-KAH-SHEE",
+    "tai": "TIE",
+    "garami": "GAH-RAH-MEE",
+    "shimpan": "SHIM-PAN",
+    "uki": "OO-KEE",
+    "tentori shiai": "TEN-TOH-REE SHEE-EYE",
+    "kappo": "KAP-POH",
+    "shiaijo": "SHEE-EYE-JOH",
+    "hikite": "HEE-KEE-TEH",
+    "tsurite": "TSOO-REE-TEH",
+    "hairi kata": "HA-ee-REE KAH-TAH",
+    "sokuteiki": "SOH-KOO-TAY-KEE",
+    "tsuri": "TSOO-REE",
+    "komi": "KOH-MEE",
+    "jikan": "JEH-KAHN",
+    "kime": "KEE-MEH",
+    "otoshi": "OH-TOH-SHEE",
+    "mata": "MAH-TAH",
+    "tai sabaki": "TIE SAH-BAH-KEE"
+  },
+  "vocabularyGroups": [
+    [
+      "Obi",
+      "Uwagi",
+      "Zubon",
+      "Sode",
+      "Eri"
+    ],
+    [
+      "Judogi",
+      "Obi",
+      "Uwagi",
+      "Zubon",
+      "Sode",
+      "Eri"
+    ],
+    [
+      "Rokyu",
+      "Gokyu",
+      "Yonkyu",
+      "Sankyu",
+      "Nikyu",
+      "Ikkyu"
+    ],
+    [
+      "Shodan",
+      "Nidan",
+      "Sandan",
+      "Yondan",
+      "Godan",
+      "Rokudan",
+      "Shichidan",
+      "Hachidan",
+      "Kudan",
+      "Judan",
+      "Junidan"
+    ],
+    [
+      "Nage No Kata",
+      "Katame No Kata",
+      "Ju No Kata",
+      "Goshinjitsu No Kata",
+      "Joshi Goshinho Kata",
+      "Kimi No Kata",
+      "Koshiki No Kata",
+      "Itsutsu No Kata",
+      "Seiryoko Zenyo Kokumin Taiiku"
+    ],
+    [
+      "Sensei",
+      "Judoka",
+      "Tori",
+      "Uke",
+      "Shihan",
+      "Yudansha",
+      "Mudansha",
+      "Shimpan"
+    ],
+    [
+      "Kyotsuke",
+      "Rei",
+      "Hajime",
+      "Matte",
+      "Sore Made",
+      "Sono Mama",
+      "Yoshi",
+      "Mokuso",
+      "Maitta",
+      "Toketa",
+      "Osae Komi",
+      "Zarei",
+      "Ritsurei"
+    ],
+    [
+      "Hai",
+      "Iie",
+      "Onegaishimasu",
+      "Domo arigatou gozaimasu",
+      "Rei"
+    ],
+    [
+      "Dojo",
+      "Tatame",
+      "Shiaijo",
+      "Sokuteiki"
+    ],
+    [
+      "Ukemi",
+      "Ushiro Ukemi",
+      "Zempo Kaiten Ukemi",
+      "Yoko Ukemi",
+      "Mae Ukemi"
+    ],
+    [
+      "Tsugi Ashi",
+      "Ayumi Ashi",
+      "Tai Sabaki",
+      "Shizen Hontai",
+      "Jigo Hontai"
+    ],
+    [
+      "Seiza",
+      "Anza",
+      "Shizen Hontai",
+      "Jigo Hontai"
+    ],
+    [
+      "Kuzushi",
+      "Tsukuri",
+      "Kake",
+      "Kumi Kata",
+      "Tai Sabaki"
+    ],
+    [
+      "Body movement/locomotion",
+      "The instant an opportunity for attack appears",
+      "Off Balance",
+      "Entry into a Throw",
+      "Execution of a Throw",
+      "Forms of Gripping an Opponent",
+      "Repetitive Attack Practice without Throwing",
+      "Repetitive Throwing Practice without Resistance"
+    ],
+    [
+      "Shime/Jime",
+      "Gatame",
+      "Garami",
+      "Kuzure",
+      "Sukashi"
+    ],
+    [
+      "Yoko or Shiho",
+      "Shiho",
+      "Soto",
+      "Uchi",
+      "Nami",
+      "Gyaku"
+    ],
+    [
+      "Ai Yotsu",
+      "Kenka Yotsu",
+      "Hikite",
+      "Tsurite",
+      "Kumi Kata"
+    ],
+    [
+      "Hairi Kata",
+      "Kumi Kata",
+      "Uchi Komi",
+      "Nage Komi",
+      "Tai Sabaki"
+    ],
+    [
+      "Randori",
+      "Kata",
+      "Shiai",
+      "Uchi Komi",
+      "Nage Komi",
+      "Kumi Kata",
+      "Taiso",
+      "Junbi Undo",
+      "Shumatsu Undo",
+      "Happo No Kuzushi"
+    ],
+    [
+      "Ippon",
+      "Waza-ari",
+      "Yuko",
+      "Kinsa",
+      "Shido",
+      "Hansokumake",
+      "Hantai"
+    ],
+    [
+      "Te Waza",
+      "Ashi Waza",
+      "Koshi Waza",
+      "Shime Waza",
+      "Osaekomi Waza",
+      "Kansetsu Waza",
+      "Nage Waza",
+      "Newaza",
+      "Tachi Waza",
+      "Sutemi Waza",
+      "Ma Sutemi Waza",
+      "Yoko Sutemi Waza",
+      "Atemi Waza",
+      "Kaeshi Waza",
+      "Tokui Waza"
+    ],
+    [
+      "Te",
+      "Ashi",
+      "Goshi or Koshi",
+      "Hiza",
+      "Ude",
+      "Wake",
+      "Tai",
+      "Mata"
+    ],
+    [
+      "O",
+      "Ko",
+      "Soto",
+      "Uchi",
+      "Nami",
+      "Gyaku",
+      "Juji",
+      "Guruma",
+      "Uki",
+      "Garami",
+      "Gatame",
+      "Kuzure",
+      "Tsuri",
+      "Komi",
+      "Otoshi",
+      "Sukashi"
+    ],
+    [
+      "Ki",
+      "Kiai",
+      "Do",
+      "Budo",
+      "Judo",
+      "Jujutsu",
+      "Bushido",
+      "Kime"
+    ],
+    [
+      "Kyu",
+      "Dan",
+      "Yudansha",
+      "Mudansha",
+      "Yudanshakai",
+      "Batsugun"
+    ],
+    [
+      "Gachi / Kachi",
+      "Make",
+      "Fusen Gachi",
+      "Kiken Gachi",
+      "Kohaku Shiai",
+      "Tentori Shiai"
+    ],
+    [
+      "Gokyo No Waza",
+      "Shinmesho No Waza",
+      "Nage No Kata",
+      "Katame No Kata",
+      "Kumi Kata"
+    ],
+    [
+      "Hidari",
+      "Migi",
+      "Soto",
+      "Uchi"
+    ]
+  ],
+  "questionSettings": {
+    "rokyu:general:8:0:6": {
+      "separator": ", ",
+      "ordered": true,
+      "stripNumber": true,
+      "unit": "numbers",
+      "distractors": []
+    },
+    "ikkyu:general:18:1:1": {
+      "separator": ", ",
+      "ordered": true,
+      "stripNumber": true,
+      "unit": "numbers",
+      "distractors": []
+    },
+    "sankyu:general:14:1:4": {
+      "separator": "; ",
+      "ordered": true,
+      "unit": "ranks",
+      "distractors": []
+    },
+    "rokyu:general:8:0:5": {
+      "separator": "; ",
+      "distractors": [
+        "Ukemi - Breakfall",
+        "Kumi Kata - Gripping",
+        "Tai Sabaki - Body movement"
+      ]
+    },
+    "rokyu:general:8:0:7": {
+      "separator": "\n",
+      "distractors": [
+        "Ukemi Waza / Falling",
+        "Kumi Kata / Gripping",
+        "Nage No Kata / Forms of throwing"
+      ]
+    },
+    "gokyu:general:10:0:0": {
+      "separator": " and ",
+      "distractors": [
+        "Shime Waza (choking)",
+        "Kansetsu Waza (arm-locking)",
+        "Osaekomi Waza (holding)"
+      ]
+    },
+    "gokyu:general:10:0:1": {
+      "separator": " and ",
+      "distractors": [
+        "Te waza (hand techniques)",
+        "Koshi waza (hip techniques)",
+        "Ashi waza (foot techniques)"
+      ]
+    },
+    "gokyu:general:10:0:3": {
+      "separator": ", ",
+      "distractors": [
+        "Tachi Waza (Standing Techniques)",
+        "Sutemi Waza (Sacrifice Techniques)",
+        "Atemi Waza (Striking Techniques)"
+      ]
+    },
+    "gokyu:general:10:0:4": {
+      "separator": " and ",
+      "distractors": [
+        "Daito Ryu",
+        "Hontai Yoshin Ryu",
+        "Shindo Yoshin Ryu"
+      ]
+    },
+    "yonkyu:general:12:1:1": {
+      "separator": "#numbered",
+      "unit": "names",
+      "distractors": [
+        "Jigoro Kano",
+        "Keiko Fukuda",
+        "Kyuzo Mifune",
+        "Annmarie Burns",
+        "Kayla Harrison"
+      ]
+    },
+    "yonkyu:general:12:1:2": {
+      "separator": "; ",
+      "distractors": [
+        "Kuzushi (Off-Balance)",
+        "Tsukuri (Entrance)",
+        "Kake (Execution)"
+      ]
+    },
+    "sankyu:general:14:1:1": {
+      "answers": [
+        "Kayla Harrison",
+        "Travis Stevens",
+        "Ronda Rousey",
+        "Marti Malloy"
+      ],
+      "count": 3,
+      "unit": "names",
+      "any": true,
+      "distractors": [
+        "Jigoro Kano",
+        "Keiko Fukuda",
+        "Kyuzo Mifune",
+        "Shiro Saigo"
+      ]
+    },
+    "sankyu:general:14:1:3": {
+      "separator": ", ",
+      "distractors": [
+        "Shime Waza (Choking Techniques)",
+        "Kansetsu Waza (Arm-Locking Techniques)",
+        "Osaekomi Waza (Holding Techniques)"
+      ]
+    },
+    "sankyu:general:14:1:5": {
+      "separator": "\n",
+      "numbered": true,
+      "distractors": [
+        "Shomen - bow to the front",
+        "Seiza - sitting on knees",
+        "Anza - sitting cross legged"
+      ]
+    },
+    "nikyu:general:16:0:1": {
+      "separator": ". ",
+      "distractors": [
+        "Te Waza: Kesa Gatame, Kata Gatame, Kami Shiho Gatame",
+        "Shime Waza: Kata Juji Jime, Hadaka Jime, Okuri Eri Jime",
+        "Kansetsu Waza: Ude Garami, Juji Gatame, Ude Gatame"
+      ]
+    },
+    "nikyu:general:16:0:2": {
+      "separator": ", ",
+      "distractors": [
+        "Te Waza (Hand Techniques)",
+        "Koshi Waza (Hip Techniques)",
+        "Ashi Waza (Foot Techniques)"
+      ]
+    },
+    "nikyu:general:16:0:4": {
+      "answers": [
+        "Dangerous techniques",
+        "Techniques that only use muscle"
+      ],
+      "distractors": [
+        "All sacrifice throws",
+        "All foot sweeps",
+        "All hold-down techniques"
+      ]
+    },
+    "ikkyu:general:18:1:2": {
+      "separator": ". ",
+      "distractors": [
+        "Te Waza: Uke Otoshi, Seoi Nage, Kata Guruma",
+        "Koshi Waza: Uke Goshi, Harai Goshi, Tsurikomi Goshi",
+        "Ashi Waza: Okuri Ashi Harai, Sasae Tsurikomi Ashi, Uchi Mata"
+      ]
+    }
+  },
+  "supplements": {
+    "sankyu:general:14:1:1": {
+      "answer": "Any three of these verified examples: Kayla Harrison; Travis Stevens; Ronda Rousey; Marti Malloy. This is not an exhaustive list of American Olympic judo medalists.",
+      "sourceNote": "The guide leaves this answer blank. These examples are verified against official Team USA and Olympics athlete profiles; any three valid names in the displayed list are accepted.",
+      "references": [
+        {
+          "label": "Team USA - Kayla Harrison",
+          "url": "https://www.teamusa.com/profiles/kayla-harrison"
+        },
+        {
+          "label": "Team USA - Travis Stevens",
+          "url": "https://www.teamusa.com/profiles/travis-stevens"
+        },
+        {
+          "label": "Olympics - Ronda Rousey",
+          "url": "https://www.olympics.com/en/athletes/ronda-rousey"
+        },
+        {
+          "label": "Olympics - Marti Malloy",
+          "url": "https://www.olympics.com/en/athletes/marti-malloy"
+        }
+      ]
+    }
+  },
+  "retiredQuestionIds": [
+    "ikkyu:general:18:1:3"
+  ],
+  "videos": {
+    "deashiharai": {
+      "id": "4BUUvqxi_Kk",
+      "title": "出足払 / De-ashi-harai",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:18"
+    },
+    "hizaguruma": {
+      "id": "JPJx9-oAVns",
+      "title": "膝車 / Hiza-guruma",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:26"
+    },
+    "sasaetsurikomiashi": {
+      "id": "699i--pvYmE",
+      "title": "支釣込足 / Sasae-tsurikomi-ashi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:14"
+    },
+    "ukigoshi": {
+      "id": "bPKwtB4lyOQ",
+      "title": "浮腰 / Uki-goshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:52"
+    },
+    "osotogari": {
+      "id": "c-A_nP7mKAc",
+      "title": "大外刈 / O-soto-gari",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:45"
+    },
+    "ogoshi": {
+      "id": "yhu1mfy2vJ4",
+      "title": "大腰 / O-goshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:26"
+    },
+    "ouchigari": {
+      "id": "0itJFhV9pDQ",
+      "title": "大内刈 / O-uchi-gari",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:28"
+    },
+    "seoinage": {
+      "id": "zIq0xI0ogxk",
+      "title": "背負投 / Seoi-nage",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:20"
+    },
+    "kosotogari": {
+      "id": "jeQ541ScLB4",
+      "title": "小外刈 / Ko-soto-gari",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:57"
+    },
+    "kouchigari": {
+      "id": "3Jb3tZvr9Ng",
+      "title": "小内刈 / Ko-uchi-gari",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:32"
+    },
+    "koshiguruma": {
+      "id": "SU7Id6uVJ44",
+      "title": "腰車 / Koshi-guruma",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:10"
+    },
+    "tsurikomigoshi": {
+      "id": "McfzA0yRVt4",
+      "title": "釣込腰 / Tsurikomi-goshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:29"
+    },
+    "okuriashiharai": {
+      "id": "nw1ZdRjrdRI",
+      "title": "送足払 / Okuri-ashi-harai",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:59"
+    },
+    "taiotoshi": {
+      "id": "4x6S3Q-Ktv8",
+      "title": "体落 / Tai-otoshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:16"
+    },
+    "haraigoshi": {
+      "id": "qTo8HlAAkOo",
+      "title": "払腰 / Harai-goshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:12"
+    },
+    "uchimata": {
+      "id": "iUpSu5J-bgw",
+      "title": "内股 / Uchi-mata",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:51"
+    },
+    "kosotogake": {
+      "id": "8b6kY4s4zH4",
+      "title": "小外掛 / Ko-soto-gake",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:34"
+    },
+    "tsurigoshi": {
+      "id": "51Htlp7xEvE",
+      "title": "釣腰 / Tsuri-goshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:42"
+    },
+    "yokootoshi": {
+      "id": "MnNG67pF_a0",
+      "title": "横落 / Yoko-otoshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:54"
+    },
+    "ashiguruma": {
+      "id": "ROeayhvom9U",
+      "title": "足車 / Ashi-guruma",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:57"
+    },
+    "hanegoshi": {
+      "id": "M9_7De6A1kk",
+      "title": "跳腰 / Hane-goshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:17"
+    },
+    "haraitsurikomiashi": {
+      "id": "gGPXvWL8VbE",
+      "title": "払釣込足 / Harai-tsurikomi-ashi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:34"
+    },
+    "tomoenage": {
+      "id": "880WbHvHv6A",
+      "title": "巴投 / Tomoe-nage",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:55"
+    },
+    "kataguruma": {
+      "id": "cnHRhSy8yi4",
+      "title": "肩車 / Kata-guruma",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:10"
+    },
+    "sumigaeshi": {
+      "id": "5VhduA5xkbA",
+      "title": "隅返 / Sumi-gaeshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:01"
+    },
+    "taniotoshi": {
+      "id": "3b9Me3Fohpk",
+      "title": "谷落 / Tani-otoshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:19"
+    },
+    "hanemakikomi": {
+      "id": "6CRBGLGz9j8",
+      "title": "跳巻込 / Hane-makikomi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:00"
+    },
+    "sukuinage": {
+      "id": "vU6aJ2kFxoI",
+      "title": "掬投 / Sukui-nage",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:47"
+    },
+    "utsurigoshi": {
+      "id": "4pQd_bEnlf0",
+      "title": "移腰 / Utsuri-goshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:59"
+    },
+    "oguruma": {
+      "id": "SnZciTAY9vc",
+      "title": "大車 / O-guruma",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:00"
+    },
+    "sotomakikomi": {
+      "id": "bWG9O1BVKtQ",
+      "title": "外巻込 / Soto-makikomi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:58"
+    },
+    "ukiotoshi": {
+      "id": "6H5tmncOY4Q",
+      "title": "浮落 / Uki-otoshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:56"
+    },
+    "osotoguruma": {
+      "id": "92KbCm6pQeI",
+      "title": "大外車 / O-soto-guruma",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:01"
+    },
+    "ukiwaza": {
+      "id": "weVOpJ63gII",
+      "title": "浮技 / Uki-waza",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:03"
+    },
+    "yokowakare": {
+      "id": "bp1tscHlePI",
+      "title": "横分 / Yoko-wakare",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:35"
+    },
+    "yokoguruma": {
+      "id": "MehP6I5cY2c",
+      "title": "横車 / Yoko-guruma",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:12"
+    },
+    "ushirogoshi": {
+      "id": "ORIYstuxYT8",
+      "title": "後腰 / Ushiro-goshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:04"
+    },
+    "uranage": {
+      "id": "Fgi9b8DJ5sQ",
+      "title": "裏投 / Ura-nage",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:29"
+    },
+    "sumiotoshi": {
+      "id": "lLU9wv52ni0",
+      "title": "隅落 / Sumi-otoshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:52"
+    },
+    "yokogake": {
+      "id": "tP1Sj1uDfSo",
+      "title": "横掛 / Yoko-gake",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:07"
+    },
+    "obiotoshi": {
+      "id": "ff8U2TVZIYI",
+      "title": "帯落 / Obi-otoshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:15"
+    },
+    "seoiotoshi": {
+      "id": "vu1TMVNnq34",
+      "title": "背負落 / Seoi-otoshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:21"
+    },
+    "yamaarashi": {
+      "id": "MGlyKmSuzdc",
+      "title": "山嵐 / Yama-arashi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:25"
+    },
+    "osotootoshi": {
+      "id": "2DsVvDw7b8g",
+      "title": "大外落 / O-soto-otoshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:04"
+    },
+    "dakiwakare": {
+      "id": "Hr0cOMGBDYo",
+      "title": "抱分 / Daki-wakare",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:13"
+    },
+    "hikikomigaeshi": {
+      "id": "92zUYWBp5N8",
+      "title": "引込返 / Hikikomi-gaeshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:59"
+    },
+    "tawaragaeshi": {
+      "id": "TmTWgrmViZc",
+      "title": "俵返 / Tawara-gaeshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:06"
+    },
+    "uchimakikomi": {
+      "id": "5BowcjduxVc",
+      "title": "内巻込 / Uchi-makikomi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:07"
+    },
+    "morotegari": {
+      "id": "BHLQS4K85bs",
+      "title": "双手刈 / Morote-gari",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:49"
+    },
+    "kuchikitaoshi": {
+      "id": "ZNL47q1aJNY",
+      "title": "朽木倒 / Kuchiki-taoshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:09"
+    },
+    "kibisugaeshi": {
+      "id": "tJylJYfBliA",
+      "title": "踵返 / Kibisu-gaeshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:03"
+    },
+    "uchimatasukashi": {
+      "id": "V-RS3uhtVWM",
+      "title": "内股すかし / Uchi-mata-sukashi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:51"
+    },
+    "tsubamegaeshi": {
+      "id": "GwweWqqFB5g",
+      "title": "燕返 / Tsubame-gaeshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:04"
+    },
+    "kouchigaeshi": {
+      "id": "_MWAdYi_LC4",
+      "title": "小内返 / Ko-uchi-gaeshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:36"
+    },
+    "ouchigaeshi": {
+      "id": "dCyZTXyjIXE",
+      "title": "大内返 / O-uchi-gaeshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:02"
+    },
+    "osotogaeshi": {
+      "id": "8ZjM3X_EANo",
+      "title": "大外返 / O-soto-gaeshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:14"
+    },
+    "haraigoshigaeshi": {
+      "id": "4U3It-7PPsc",
+      "title": "払腰返 / Harai-goshi-gaeshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:43"
+    },
+    "uchimatagaeshi": {
+      "id": "Sy6sLWxkWYw",
+      "title": "内股返 / Uchi-mata-gaeshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:44"
+    },
+    "hanegoshigaeshi": {
+      "id": "9bZAZSBtnGs",
+      "title": "跳腰返 / Hane-goshi-gaeshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:42"
+    },
+    "kanibasami": {
+      "id": "OR-HGHnarYc",
+      "title": "蟹挟 /  Kani-basami",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:44"
+    },
+    "osotomakikomi": {
+      "id": "DGDv2oMwmas",
+      "title": "大外巻込 / O-soto-makikomi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:10"
+    },
+    "kawazugake": {
+      "id": "w6G57bWACi0",
+      "title": "河津掛 /  Kawazu-gake",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:34"
+    },
+    "haraimakikomi": {
+      "id": "VBaHzKaCXss",
+      "title": "払巻込 /  Harai-makikomi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:07"
+    },
+    "uchimatamakikomi": {
+      "id": "jZXENTLpJCI",
+      "title": "内股巻込 / Uchi-mata-makikomi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:51"
+    },
+    "sodetsurikomigoshi": {
+      "id": "QsmAxpmYLOI",
+      "title": "袖釣込腰 / Sode-tsurikomi-goshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:37"
+    },
+    "ipponseoinage": {
+      "id": "FQnOlCxo4oI",
+      "title": "一本背負投 / Ippon-seoi-nage",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "0:54"
+    },
+    "obitorigaeshi": {
+      "id": "bpc82SrunUU",
+      "title": "帯取返 / Obi-tori-gaeshi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:27"
+    },
+    "kouchimakikomi": {
+      "id": "_1eygIXLD_w",
+      "title": "小内巻込 /  Ko-uchi-makikomi",
+      "channelId": "UCtF6tu7GuZYkZzht5MIv8UQ",
+      "duration": "1:01"
+    }
+  }
+}

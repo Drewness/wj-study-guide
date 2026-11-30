@@ -1,4 +1,5 @@
 import { studySections } from "./study-content.js";
+import library from "../content/library.json" with { type: "json" };
 import {
   getMultiSelectDefinition,
   withSupplementalAnswer,
@@ -26,16 +27,17 @@ function pageQuestions(section, page) {
       rank: section.id,
       rankTitle: section.title,
       page: page.number,
+      sourceId: page.sourceId ?? "guide",
       sourceNote: page.note ?? "",
     };
     if (block.heading.startsWith("Vocabulary") && block.rows) {
       return block.rows.map(([term, answer], index) => ({
         ...base,
         sourceNote:
-          page.number === 7 && !["Left", "Right"].includes(term)
+          block.entryNotes?.[block.vocabularyIds?.[index]] ?? (page.number === 7 && !["Left", "Right"].includes(term)
             ? ""
-            : base.sourceNote,
-        id: `${section.id}:vocabulary:${page.number}:${blockIndex}:${index}`,
+            : base.sourceNote),
+        id: block.vocabularyIds?.[index] ?? `${section.id}:vocabulary:${page.number}:${blockIndex}:${index}`,
         category: "vocabulary",
         prompt: `Complete the vocabulary pair: ${term}`,
         answer,
@@ -47,7 +49,8 @@ function pageQuestions(section, page) {
         ? [
             {
               ...base,
-              id: `${section.id}:general:${page.number}:${blockIndex}:${index}`,
+              sourceNote: block.entryNotes?.[block.questionIds?.[index]] ?? base.sourceNote,
+              id: block.questionIds?.[index] ?? `${section.id}:general:${page.number}:${blockIndex}:${index}`,
               category: "general",
               prompt,
               answer: hasReferenceAnswer(answer) ? answer : "",
@@ -64,7 +67,7 @@ export const testQuestionBank = rankOrder
     const section = studySections.find((entry) => entry.id === id);
     return section.pages.flatMap((page) => pageQuestions(section, page));
   })
-  .filter((question) => question.id !== "ikkyu:general:18:1:3")
+  .filter((question) => !library.retiredQuestionIds.includes(question.id))
   .map(withSupplementalAnswer);
 
 export function getChoiceExplanation(choice, currentQuestionId) {
@@ -81,6 +84,7 @@ export function getChoiceExplanation(choice, currentQuestionId) {
       prefix: "The guide defines this as: ",
       value: vocabulary.prompt.replace("Complete the vocabulary pair: ", ""),
       page: vocabulary.page,
+      ...(vocabulary.sourceId !== "guide" ? { sourceId: vocabulary.sourceId } : {}),
     };
   const english = testQuestionBank.find(
     (question) =>
@@ -96,6 +100,7 @@ export function getChoiceExplanation(choice, currentQuestionId) {
       prefix: "The guide pairs this with: ",
       value: english.answer,
       page: english.page,
+      ...(english.sourceId !== "guide" ? { sourceId: english.sourceId } : {}),
     };
   const related = testQuestionBank.find(
     (question) =>
@@ -110,7 +115,7 @@ export function getChoiceExplanation(choice, currentQuestionId) {
       related.id === "yonkyu:general:12:1:1"
         ? "The guide lists this person as one of the Four Heavenly Lords of Judo."
         : `The guide lists this in response to: ${related.prompt}`;
-    return { text, page: related.page };
+    return { text, page: related.page, ...(related.sourceId !== "guide" ? { sourceId: related.sourceId } : {}) };
   }
   return null;
 }

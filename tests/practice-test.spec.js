@@ -375,6 +375,19 @@ test("flashcards support rank, both directions, flipping, shuffle, and saved pos
   }
 });
 
+test("flashcards append newly published questions without resetting the saved card", async ({ page }) => {
+  const cards = getFlashcards("rokyu");
+  const order = [cards[2].id, cards[0].id];
+  await page.addInitScript((order) => localStorage.setItem("wj:cards:state", JSON.stringify({ rank: "rokyu", direction: "japanese", order, index: 1, flipped: true })), order);
+  await page.goto("./", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Flashcards All practice-test questions" }).click();
+  await expect(page.locator("#cards-text")).toHaveText(cards[0].japanese);
+  await expect(page.locator("#cards-face")).toHaveClass(/flipped/);
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("wj:cards:state")));
+  expect(saved.order).toEqual([...order, ...cards.filter((card) => !order.includes(card.id)).map((card) => card.id)]);
+  expect(saved.index).toBe(1);
+});
+
 test("flashcards remove the journey from saved decks without resetting retained cards", async ({ page }) => {
   await page.route("https://fonts.googleapis.com/**", (route) => route.fulfill({ contentType: "text/css", body: "" }));
   await page.goto("./", { waitUntil: "domcontentloaded" });
@@ -1261,7 +1274,7 @@ test("multiple-choice distractors are related, unique, varied, and never an acce
       ),
     ).toHaveLength(1);
   }
-  expect(multipleChoice).toBe(189);
+  expect(multipleChoice).toBe(191);
   const obi = testQuestionBank.find((question) => question.answer === "Obi");
   const positions = new Set();
   const distractors = new Set();
@@ -1429,6 +1442,11 @@ test("new tests default to mixed choices while keeping all cumulative questions 
   await expect(
     page.getByRole("textbox", { name: "Your answer" }),
   ).toBeVisible();
+  const writtenAnswer = page.getByRole("textbox", { name: "Your answer" });
+  await expect(writtenAnswer).toHaveAttribute("autocorrect", "off");
+  await expect(writtenAnswer).toHaveAttribute("autocapitalize", "none");
+  await expect(writtenAnswer).toHaveAttribute("autocomplete", "off");
+  await expect(writtenAnswer).toHaveAttribute("spellcheck", "false");
   expect(
     await page.evaluate(
       () => JSON.parse(localStorage.getItem("wj:test:session")).choiceSets,
@@ -1511,7 +1529,73 @@ test("rank names in highest-to-lowest order count without belt descriptions", as
   await expect(page.locator("#test-score")).toHaveText("100%");
 });
 
-test("left and right use the corrected Japanese terms in the guide and practice test", async ({
+test("left and right gain multiple choice in mixed tests and preserve choices across reloads", async ({ page }) => {
+  const directions = ["Hidari", "Migi"].map((answer) => testQuestionBank.find((question) => question.category === "vocabulary" && question.answer === answer));
+  for (const question of directions) {
+    const choices = createQuestionChoices(question);
+    expect(new Set(choices)).toEqual(new Set(["Hidari", "Migi", "Soto", "Uchi"]));
+    expect(validQuestionChoices(question, choices)).toBe(true);
+    expect(choices.filter((choice) => checkPracticeAnswer(question, choice).rating === "correct")).toEqual([question.answer]);
+  }
+  await seedQuestions(page, directions.map((question) => question.id));
+  await expect(page.getByRole("radio")).toHaveCount(4);
+  await expect(page.getByRole("textbox", { name: "Your answer" })).toBeHidden();
+  await page.getByRole("radio", { name: "Migi", exact: true }).check();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("wj:test:session")));
+  expect(Object.keys(saved.choiceSets)).toEqual(directions.map((question) => question.id));
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await openTest(page);
+  await expect(page.getByRole("radio", { name: "Migi", exact: true })).toBeChecked();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("wj:test:session")).choiceSets)).toEqual(saved.choiceSets);
+  await page.getByRole("button", { name: "Next question", exact: true }).click();
+  await expect(page.locator("#test-feedback")).toContainText("Incorrect");
+  await expect(page.locator('.test-choice[data-result="correct"]')).toContainText("Hidari");
+  await expect(page.locator("#test-source-note")).toContainText("source reverses");
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(page.locator("#test-question-prompt")).toHaveText(directions[1].prompt);
+  await expect(page.getByRole("radio")).toHaveCount(4);
+  await page.getByRole("radio", { name: "Migi", exact: true }).check();
+  await page.getByRole("button", { name: "Check answer", exact: true }).click();
+  await expect(page.locator("#test-feedback")).toContainText("Correct");
+  await page.getByRole("button", { name: "View results", exact: true }).click();
+  await expect(page.locator("#test-score")).toHaveText("50%");
+  await page.getByRole("button", { name: "Retry missed questions" }).click();
+  await expect(page.locator("#test-question-prompt")).toHaveText(directions[0].prompt);
+  await expect(page.getByRole("radio")).toHaveCount(4);
+  await page.getByRole("radio", { name: "Hidari", exact: true }).check();
+  await page.getByRole("button", { name: "Check answer", exact: true }).click();
+  await expect(page.locator("#test-feedback")).toContainText("Correct");
+});
+
+test("direction multiple choice preserves written drafts, revealed answers and written-only tests", async ({ page }) => {
+  const directions = ["Hidari", "Migi"].map((answer) => testQuestionBank.find((question) => question.category === "vocabulary" && question.answer === answer));
+  await page.route("https://fonts.googleapis.com/**", (route) => route.fulfill({ contentType: "text/css", body: "" }));
+  await page.goto("./", { waitUntil: "domcontentloaded" });
+  for (const scenario of [
+    { format: "mixed", text: "My draft", revealed: false, rating: null },
+    { format: "mixed", text: "", revealed: true, rating: "review" },
+    { format: "written", text: "", revealed: false, rating: null },
+  ]) {
+    await page.evaluate(({ ids, scenario }) => localStorage.setItem("wj:test:session", JSON.stringify({
+      config: { rank: "rokyu", categories: ["vocabulary"], count: "all", format: scenario.format },
+      questionIds: ids,
+      answers: { [ids[0]]: { text: scenario.text, revealed: scenario.revealed, rating: scenario.rating } },
+      index: 0,
+      stage: "active",
+    })), { ids: directions.map((question) => question.id), scenario });
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await openTest(page);
+    await expect(page.getByRole("textbox", { name: "Your answer" })).toHaveValue(scenario.text);
+    await expect(page.getByRole("radio")).toHaveCount(0);
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("wj:test:session")));
+    expect(saved.answers[directions[0].id].rating).toBe(scenario.rating);
+    expect(saved.choiceSets[directions[0].id]).toBeUndefined();
+    if (scenario.format === "mixed") expect(saved.choiceSets[directions[1].id]).toHaveLength(4);
+    else expect(saved.choiceSets).toEqual({});
+  }
+});
+
+test("left and right use the corrected Japanese terms in the guide and written practice test", async ({
   page,
 }) => {
   const left = testQuestionBank.find(
@@ -1531,7 +1615,7 @@ test("left and right use the corrected Japanese terms in the guide and practice 
   expect(checkPracticeAnswer(left, "migi").rating).toBe("review");
   expect(checkPracticeAnswer(right, "migi").rating).toBe("correct");
   expect(checkPracticeAnswer(right, "hidari").rating).toBe("review");
-  await seedQuestions(page, [left.id, right.id]);
+  await seedQuestions(page, [left.id, right.id], "rokyu", false, "written");
   await page.getByRole("textbox", { name: "Your answer" }).fill("hidari");
   await page
     .getByRole("button", { name: "Next question", exact: true })

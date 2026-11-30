@@ -1,10 +1,12 @@
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync, mkdirSync, renameSync } from "node:fs";
 import {
   throwingTechniques,
   normalizeTechnique,
 } from "../src/throw-content.js";
 
 const channelId = "UCtF6tu7GuZYkZzht5MIv8UQ";
+const contentPath = new URL("../content/library.json", import.meta.url);
+const originalContent = readFileSync(contentPath, "utf8");
 const videos = {};
 const pending = [...throwingTechniques];
 
@@ -32,7 +34,7 @@ async function findVideo(technique, query = technique.name.toLowerCase()) {
       entry.ownerText?.runs?.[0]?.navigationEndpoint?.browseEndpoint?.browseId;
     const title = entry.title?.runs?.map((run) => run.text).join("") ?? "";
     const english = title.split("/").at(-1).trim();
-    return owner === channelId && normalizeTechnique(english) === technique.id;
+    return owner === channelId && normalizeTechnique(english) === normalizeTechnique(technique.name);
   });
   if (!candidates.length) {
     const parts = technique.name.toLowerCase().split("-");
@@ -63,6 +65,14 @@ await Promise.all(Array.from({ length: 4 }, () => processNext()));
 const ordered = Object.fromEntries(
   throwingTechniques.map((technique) => [technique.id, videos[technique.id]]),
 );
+if (readFileSync(contentPath, "utf8") !== originalContent) throw new Error("Content changed during video verification; rerun before saving");
+const library = JSON.parse(originalContent);
+library.videos = ordered;
+mkdirSync(new URL("../content/.history/", import.meta.url), { recursive: true });
+writeFileSync(new URL(`../content/.history/videos-${Date.now()}.json`, import.meta.url), originalContent, { flag: "wx" });
+const temporaryContent = new URL(`../content/.library-videos-${process.pid}.tmp`, import.meta.url);
+writeFileSync(temporaryContent, JSON.stringify(library, null, 2) + "\n", { flag: "wx" });
+renameSync(temporaryContent, contentPath);
 writeFileSync(
   new URL("../src/throw-videos.json", import.meta.url),
   `${JSON.stringify({ channel: "https://www.youtube.com/@KODOKANJUDO", channelId, verifiedAt: new Date().toISOString().slice(0, 10), videos: ordered }, null, 2)}\n`,

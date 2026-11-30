@@ -18,7 +18,8 @@ import {
   filterTechniques,
   normalizeTechnique,
 } from "./throw-content.js";
-import officialVideos from "./throw-videos.json";
+import library from "../content/library.json" with { type: "json" };
+import { getSourceUrl } from "./content-sources.js";
 
 const icons = {
   Search,
@@ -64,6 +65,7 @@ function populateSelect(select, entries) {
 }
 
 function matchingTechnique(requirement) {
+  if (requirement.techniqueId) return throwingTechniques.find((technique) => technique.id === requirement.techniqueId);
   const name = normalizeTechnique(requirement.text.split(" - ")[0]);
   return throwingTechniques.find(
     (technique) =>
@@ -73,8 +75,12 @@ function matchingTechnique(requirement) {
 }
 
 function videoPreview(technique) {
-  const video = officialVideos.videos[technique.id];
+  const video = library.videos[technique.id];
   const media = node("div", undefined, "throw-video");
+  if (!video) {
+    media.append(node("p", "No video reference", "source-blank"));
+    return media;
+  }
   const image = node("img");
   image.src = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
   image.alt = `Kodokan demonstration of ${technique.name}`;
@@ -90,9 +96,9 @@ function videoPreview(technique) {
   const play = node("button", undefined, "throw-play");
   play.setAttribute(
     "aria-label",
-    `Play official demonstration of ${technique.name}`,
+    `${video.channelId === "UCtF6tu7GuZYkZzht5MIv8UQ" ? "Play official demonstration" : "Play demonstration"} of ${technique.name}`,
   );
-  play.title = "Play official Kodokan demonstration";
+  play.title = "Play video demonstration";
   play.append(icon("play"));
   play.addEventListener("click", () => {
     const frame = node("iframe");
@@ -117,7 +123,7 @@ export function createThrowGuide({
   onOpenReference,
 }) {
   container.innerHTML = `
-    <header class="throw-heading"><div><p class="section-label">THROWING CURRICULUM</p><h2>Nage-waza</h2><p>68 techniques <span>/</span> 7 groups</p></div><button id="throw-handbook" class="outline-button"><i data-lucide="book-open"></i>View handbook</button></header>
+    <header class="throw-heading"><div><p class="section-label">THROWING CURRICULUM</p><h2>Nage-waza</h2><p>${throwingTechniques.length} techniques <span>/</span> ${throwGroups.length} groups</p></div><button id="throw-handbook" class="outline-button"><i data-lucide="book-open"></i>View handbook</button></header>
     <div class="throw-modes" role="tablist" aria-label="Throw Guide views">
       <button id="catalog-tab" role="tab" aria-controls="throw-catalog" aria-selected="true"><i data-lucide="list"></i>Catalog</button>
       <button id="practice-tab" role="tab" aria-controls="throw-practice" aria-selected="false"><i data-lucide="clipboard-check"></i>Rank practice</button>
@@ -251,11 +257,11 @@ export function createThrowGuide({
       videoPreview(technique),
     );
     const videoLine = node("div", undefined, "video-attribution");
-    videoLine.append(
-      node("span", "KODOKAN / IJF Academy"),
+    if (library.videos[technique.id]) videoLine.append(
+      node("span", library.videos[technique.id].channelId === "UCtF6tu7GuZYkZzht5MIv8UQ" ? "KODOKAN / IJF Academy" : "VIDEO REFERENCE"),
       externalLink(
         "Watch on YouTube",
-        `https://www.youtube.com/watch?v=${officialVideos.videos[technique.id].id}`,
+        `https://www.youtube.com/watch?v=${library.videos[technique.id].id}`,
       ),
     );
     detail.append(videoLine);
@@ -265,7 +271,7 @@ export function createThrowGuide({
       node("h4", "Book references"),
       externalLink(
         `Student Handbook - PDF page ${technique.page}`,
-        `${handbookUrl}#page=${technique.page}`,
+        `${getSourceUrl(technique.sourceId)}#page=${technique.page}`,
       ),
     );
     const rankLinks = node("div", undefined, "throw-rank-links");
@@ -274,7 +280,7 @@ export function createThrowGuide({
       rankLinks.append(
         externalLink(
           `${rank.title} - ${rank.detail}`,
-          `${guideUrl}#page=${rank.page}`,
+          `${getSourceUrl(rank.sourceId)}#page=${rank.page}`,
         ),
       );
     }
@@ -303,7 +309,7 @@ export function createThrowGuide({
     if (!results.some((technique) => technique.id === state.selected))
       state.selected = results[0]?.id ?? "";
     find("throw-result-count").textContent =
-      `${results.length} / 68 techniques`;
+      `${results.length} / ${throwingTechniques.length} techniques`;
     find("throw-clear").hidden =
       !state.query && state.group === "all" && state.rank === "all";
     find("throw-empty").hidden = results.length > 0;
@@ -369,7 +375,7 @@ export function createThrowGuide({
     let total = 0;
     for (const rank of getPracticeRanks(state.practiceRank)) {
       const checks = practiceChecks(rank.id);
-      count += rank.requirements.filter((entry) => checks.has(entry.text)).length;
+      count += rank.requirements.filter((entry) => checks.has(entry.id)).length;
       total += rank.requirements.length;
     }
     find("practice-progress").textContent =
@@ -383,16 +389,16 @@ export function createThrowGuide({
     const label = node("label");
     const input = node("input");
     input.type = "checkbox";
-    input.checked = practiceChecks(rank.id).has(requirement.text);
+    input.checked = practiceChecks(rank.id).has(requirement.id);
     input.addEventListener("change", () => {
       const checks = practiceChecks(rank.id);
-      if (input.checked) checks.add(requirement.text);
-      else checks.delete(requirement.text);
+      if (input.checked) checks.add(requirement.id);
+      else checks.delete(requirement.id);
       storage.write(`throws:checks:${rank.id}`, [...checks]);
       updateProgress();
     });
     label.append(input, node("span", requirement.text));
-    const sourceRank = externalLink(rank.title, `${guideUrl}#page=${requirement.page}`);
+    const sourceRank = externalLink(rank.title, `${getSourceUrl(requirement.sourceId)}#page=${requirement.page}`);
     sourceRank.classList.add("practice-rank-label");
     sourceRank.id = `practice-source-${rank.id}-${rank.requirements.indexOf(requirement)}`;
     input.setAttribute("aria-describedby", sourceRank.id);
@@ -425,7 +431,7 @@ export function createThrowGuide({
     find("practice-title").textContent = `${rank.title} and below - ${rank.detail}`;
     find("practice-source").textContent =
       `Senior Student Guide - PDF page ${rank.page}`;
-    find("practice-source").href = `${guideUrl}#page=${rank.page}`;
+    find("practice-source").href = `${getSourceUrl(rank.sourceId)}#page=${rank.page}`;
     find("practice-requirements").replaceChildren(
       ...getPracticeRanks(rank.id).flatMap((sourceRank) =>
         sourceRank.requirements.map((requirement) => practiceRow(requirement, sourceRank)),

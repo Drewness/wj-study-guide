@@ -21,13 +21,15 @@ import {
   X,
 } from "lucide";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
-import guideUrl from "../docs/WJ-Student-Guide.pdf?url";
-import handbookUrl from "../docs/WJtudent-handbook112026.pdf?url";
+import { getSourceUrl, contentDocuments } from "./content-sources.js";
 import { createStudyGuide } from "./study-guide.js";
 import { createThrowGuide } from "./throw-guide.js";
 import { createPracticeTest } from "./practice-test.js";
 import { createFlashcards } from "./flashcards.js";
 import "./style.css";
+
+const guideUrl = getSourceUrl("guide");
+const handbookUrl = getSourceUrl("handbook");
 
 createIcons({
   icons: {
@@ -89,6 +91,23 @@ const books = {
     ],
   },
 };
+for (const source of contentDocuments) {
+  if (books[source.id]) continue;
+  books[source.id] = { url: getSourceUrl(source.id), title: source.title, short: source.title, initial: 1, chapters: [["Start", 1, "rules"]] };
+  const button = document.createElement("button");
+  button.className = "book";
+  button.dataset.book = source.id;
+  const image = document.createElement("img");
+  image.src = `${import.meta.env.BASE_URL}handbook-cover.webp`;
+  image.alt = "";
+  const label = document.createElement("span");
+  label.textContent = source.title;
+  const detail = document.createElement("small");
+  detail.textContent = `${source.pageCount} pages / ${source.version}`;
+  label.append(detail);
+  button.append(image, label);
+  document.querySelector(".library").append(button);
+}
 const element = (id) => document.getElementById(id);
 const storage = {
   read(key, fallback) {
@@ -401,6 +420,7 @@ async function openBook(key) {
   element("download").href = book.url;
   const study = key === "guide";
   updateWorkspace(study ? "study" : "reference");
+  if (!study) element("task-title").textContent = book.title;
   if (study) {
     studyGuide.show();
     return;

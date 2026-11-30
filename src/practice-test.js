@@ -27,6 +27,8 @@ import {
 } from "./practice-test-choices.js";
 import { getMultiSelectDefinition } from "./practice-test-multiselect.js";
 import { getMissedQuestions, updateMissed, createMissedReview } from "./review-history.js";
+import library from "../content/library.json" with { type: "json" };
+import { getSourceUrl } from "./content-sources.js";
 
 const icons = {
   Play,
@@ -98,7 +100,8 @@ function restoreQuestionChoices(question, value) {
   const answer = value.answers?.[question.id];
   const hasText =
     typeof answer?.text === "string" && Boolean(answer.text.trim());
-  if (getMultiSelectAnswers(question).length && !answer?.revealed && !hasText)
+  const directionQuestion = question.category === "vocabulary" && ["Hidari", "Migi"].includes(question.answer);
+  if ((directionQuestion || library.questionSettings[question.id]?.choices || getMultiSelectAnswers(question).length) && !answer?.revealed && !hasText)
     return createQuestionChoices(question);
   return [];
 }
@@ -118,13 +121,8 @@ function restoreChoiceSets(value, config) {
   );
 }
 
-function regradeCorrectedDirection(id, question, answer) {
-  if (
-    answer.checked &&
-    ["rokyu:vocabulary:7:4:14", "rokyu:vocabulary:7:4:29"].includes(id)
-  ) {
-    answer.rating = checkPracticeAnswer(question, answer.text).rating;
-  }
+function recheckSavedAnswer(question, answer, choices) {
+  if (answer.checked) answer.rating = checkedAnswer(question, answer, choices).rating;
 }
 
 function restoreQuestionIndex(value, questionIds) {
@@ -145,7 +143,7 @@ function restoreSession(value) {
     return null;
   if (!Array.isArray(value.questionIds) || !value.questionIds.length)
     return null;
-  const questionIds = value.questionIds.filter((id) => id !== "ikkyu:general:18:1:3");
+  const questionIds = value.questionIds.filter((id) => !library.retiredQuestionIds.includes(id));
   const eligible = new Set(
     getQuestionPool(config.rank, config.categories).map(
       (question) => question.id,
@@ -173,7 +171,7 @@ function restoreSession(value) {
       checked:
         revealed && saved.checked === true && allowed.includes(saved.rating),
     };
-    regradeCorrectedDirection(id, question, answers[id]);
+    recheckSavedAnswer(question, answers[id], choiceSets[id]);
   }
   return {
     config,
@@ -276,7 +274,7 @@ export function createPracticeTest({
       <progress id="test-progress" aria-label="Questions reviewed" value="0" max="1"></progress>
       <div class="test-question-heading"><p id="test-question-category" class="section-label"></p><span id="test-question-rank"></span></div>
       <h2 id="test-question-prompt" class="test-question-prompt"></h2>
-      <div id="test-written-response"><label class="test-response-label" for="test-response">Your answer</label><textarea id="test-response" rows="4" maxlength="4000" spellcheck="false" aria-describedby="test-feedback"></textarea></div>
+      <div id="test-written-response"><label class="test-response-label" for="test-response">Your answer</label><textarea id="test-response" rows="4" maxlength="4000" spellcheck="false" autocorrect="off" autocapitalize="none" autocomplete="off" aria-describedby="test-feedback"></textarea></div>
       <fieldset id="test-choices" class="test-choices" aria-describedby="test-feedback" hidden><legend>Choose one answer</legend></fieldset>
       <output id="test-selection-order" class="test-selection-order" aria-live="polite" hidden></output>
       <button id="test-reveal" class="outline-button"><i data-lucide="eye"></i>Reveal answer</button>
@@ -298,7 +296,7 @@ export function createPracticeTest({
   let settings = validSettings(storage.read("test:settings", {}));
   const savedSession = storage.read("test:session", null);
   let session = restoreSession(savedSession);
-  if (Array.isArray(savedSession?.questionIds) && savedSession.questionIds.includes("ikkyu:general:18:1:3")) persist();
+  if (Array.isArray(savedSession?.questionIds) && savedSession.questionIds.some((id) => library.retiredQuestionIds.includes(id))) persist();
   for (const rank of testRanks) {
     const option = node(
       "option",
@@ -494,7 +492,7 @@ export function createPracticeTest({
           `Student Guide - PDF page ${explanation.page}`,
           "source-link",
         );
-        link.href = `${sourceUrl}#page=${explanation.page}`;
+        link.href = `${getSourceUrl(explanation.sourceId)}#page=${explanation.page}`;
         link.target = "_blank";
         link.rel = "noopener";
         item.append(link);
@@ -539,7 +537,7 @@ export function createPracticeTest({
     find("test-source-note").hidden = !question.sourceNote;
     find("test-source").textContent =
       `Senior Student Guide - PDF page ${question.page}`;
-    find("test-source").href = `${sourceUrl}#page=${question.page}`;
+    find("test-source").href = `${getSourceUrl(question.sourceId)}#page=${question.page}`;
     find("test-references").replaceChildren(referenceLinks(question));
     renderChoiceExplanations(
       question,
@@ -591,7 +589,7 @@ export function createPracticeTest({
     if (question.sourceNote)
       details.append(node("p", question.sourceNote, "source-note"));
     const link = node("a", `PDF page ${question.page}`, "source-link");
-    link.href = `${sourceUrl}#page=${question.page}`;
+    link.href = `${getSourceUrl(question.sourceId)}#page=${question.page}`;
     link.target = "_blank";
     link.rel = "noopener";
     details.append(link);

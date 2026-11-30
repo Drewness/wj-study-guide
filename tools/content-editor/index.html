@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wichita Judo | Content Manager</title>
+  </head>
+  <body>
+    <header class="editor-header">
+      <img src="/wichita-judo.png" alt="Wichita Judo" />
+      <div><h1>Content Manager</h1><span class="workspace-label">LOCAL WORKSPACE</span></div>
+      <div class="editor-actions">
+        <a href="/index.html" target="_blank" rel="noopener" title="Preview site" aria-label="Preview site"><i data-lucide="external-link"></i></a>
+        <button id="reload" title="Reload from disk" aria-label="Reload from disk"><i data-lucide="rotate-ccw"></i></button>
+        <button id="import" title="Import content JSON" aria-label="Import content JSON"><i data-lucide="upload"></i></button>
+        <input id="import-file" type="file" accept="application/json,.json" aria-label="Content JSON file" hidden />
+        <button id="export" title="Export draft JSON" aria-label="Export draft JSON"><i data-lucide="download"></i></button>
+        <button id="validate" title="Validate draft" aria-label="Validate draft"><i data-lucide="check-check"></i></button>
+        <button id="review" class="primary"><i data-lucide="save"></i><span>Review &amp; save</span></button>
+      </div>
+    </header>
+    <nav id="editor-tabs" aria-label="Content types"></nav>
+    <div class="status-bar"><output id="draft-status">Loading...</output><output id="message"></output></div>
+    <main class="editor-layout">
+      <section class="entry-browser" aria-label="Content entries">
+        <div class="list-controls"><input id="search" type="search" aria-label="Search content" placeholder="Search content" /><button id="new-entry" title="Add entry" aria-label="Add entry"><i data-lucide="plus"></i></button></div>
+        <select id="rank-filter" aria-label="Filter rank"><option value="">All ranks</option></select>
+        <output id="entry-count"></output>
+        <div id="entry-list"></div>
+      </section>
+      <section class="entry-detail" aria-label="Entry editor">
+        <h2 id="entry-title">Choose an entry</h2>
+        <p id="entry-id" class="entry-id"></p>
+        <form id="entry-form"></form>
+        <section id="pdf-review" hidden aria-label="PDF review">
+          <div class="pdf-review-toolbar"><h3>PDF Review</h3><select id="pdf-page" aria-label="PDF review page"></select><button id="ocr-page" type="button">OCR page</button></div>
+          <iframe id="pdf-preview" title="Source PDF preview"></iframe>
+          <label>Extracted text<textarea id="pdf-text" readonly rows="12"></textarea></label>
+        </section>
+      </section>
+    </main>
+    <dialog id="save-dialog" aria-labelledby="save-title">
+      <h2 id="save-title">Review Changes</h2>
+      <div id="change-list"></div>
+      <pre id="validation-errors" hidden></pre>
+      <div class="dialog-actions"><button id="cancel-save">Cancel</button><button id="confirm-save" class="primary"><i data-lucide="save"></i>Save to repository</button></div>
+    </dialog>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
