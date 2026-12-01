@@ -167,6 +167,7 @@ test("Practice Test reset discards the attempt and settings without affecting ot
     "handbook:bookmark": 34,
     "throws:checks:rokyu": ["O Soto Gari - Major Outside Reap"],
     "test:missed": ["rokyu:vocabulary:7:0:0"],
+    "test:latest-results": { rokyu: { score: 80 } },
     "cards:state": { rank: "gokyu", direction: "japanese" },
     "test:settings": {
       rank: "gokyu",
@@ -239,12 +240,13 @@ test("Practice Test reset discards the attempt and settings without affecting ot
       localStorage.getItem("wj:test:session"),
       localStorage.getItem("wj:test:settings"),
       localStorage.getItem("wj:test:missed"),
+      localStorage.getItem("wj:test:latest-results"),
       JSON.parse(localStorage.getItem("wj:cards:state")).rank,
       JSON.parse(localStorage.getItem("wj:study:section")),
       JSON.parse(localStorage.getItem("wj:throws:checks:rokyu")).length,
       localStorage.getItem("wj:handbook:bookmark"),
     ]),
-  ).toEqual([null, null, null, "gokyu", "rokyu", 1, "34"]);
+  ).toEqual([null, null, null, null, "gokyu", "rokyu", 1, "34"]);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,

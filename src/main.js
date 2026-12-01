@@ -19,6 +19,7 @@ import {
   Layers,
   Printer,
   X,
+  ClipboardList,
 } from "lucide";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { getSourceUrl, contentDocuments } from "./content-sources.js";
@@ -26,6 +27,7 @@ import { createStudyGuide } from "./study-guide.js";
 import { createThrowGuide } from "./throw-guide.js";
 import { createPracticeTest } from "./practice-test.js";
 import { createFlashcards } from "./flashcards.js";
+import { createPromotionReadiness } from "./promotion-readiness.js";
 import "./style.css";
 
 const guideUrl = getSourceUrl("guide");
@@ -52,6 +54,7 @@ createIcons({
     Layers,
     Printer,
     X,
+    ClipboardList,
   },
 });
 
@@ -153,6 +156,7 @@ const practiceTest = createPracticeTest({
   storage,
 });
 const flashcards = createFlashcards({ container: element("flashcards"), chapters: element("chapters"), sourceUrl: guideUrl, storage });
+const readiness = createPromotionReadiness({ container: element("promotion-readiness"), chapters: element("chapters"), storage, onOpenTest: openPracticeTest, onOpenThrows: openThrows });
 let currentBook = "guide";
 let currentWorkspace = "study";
 let pageNumber = 1;
@@ -337,6 +341,7 @@ function updateWorkspace(mode) {
       "TEST COVERAGE",
     ],
     cards: ["Flashcards", "All practice-test questions", "FLASHCARD RANKS"],
+    readiness: ["Promotion Readiness", "Progress toward your next rank", "TARGET RANK"],
   };
   const [title, description, contents] = titles[mode];
   element("task-title").innerHTML = `${title}<span>.</span>`;
@@ -347,6 +352,7 @@ function updateWorkspace(mode) {
   element("throw-guide").hidden = mode !== "throw";
   element("practice-test").hidden = mode !== "test";
   element("flashcards").hidden = mode !== "cards";
+  element("promotion-readiness").hidden = mode !== "readiness";
   element("reset-task").hidden = mode === "reference";
   element("print-cards").hidden = mode !== "cards";
   element("reset-task").setAttribute("aria-label", `Reset ${title}`);
@@ -401,6 +407,17 @@ function openFlashcards() {
   element("open-original").href = guideUrl;
   updateWorkspace("cards");
   flashcards.show();
+}
+
+function openReadiness() {
+  ++loadVersion;
+  ++renderVersion;
+  renderTask?.cancel();
+  textTask?.cancel();
+  pdf = undefined;
+  element("open-original").href = guideUrl;
+  updateWorkspace("readiness");
+  readiness.show();
 }
 
 async function openBook(key) {
@@ -479,10 +496,11 @@ const resetTasks = {
   test: {
     title: "Practice Test",
     description:
-      "Discard the current test, answers, results, and saved test settings. This also clears missed-question history.",
+      "Discard the current test, answers, results, and saved test settings. This also clears missed-question history and saved practice scores.",
     reset: () => practiceTest.reset(),
   },
   cards: { title: "Flashcards", description: "Return flashcards to Rokyu and clear the saved direction, order, and position.", reset: () => flashcards.reset() },
+  readiness: { title: "Promotion Readiness", description: "Clear readiness dates, points, assessment records and additional technique checks for every target rank. Practice Test scores and Throw Guide checks are unchanged.", reset: () => readiness.reset() },
 };
 element("print-cards").addEventListener("click", () => {
   if (currentWorkspace === "cards") flashcards.print();
@@ -516,7 +534,8 @@ document.querySelectorAll("[data-task]").forEach((button) =>
     if (button.dataset.task === "study") void openBook("guide");
     else if (button.dataset.task === "throw") openThrows();
     else if (button.dataset.task === "test") openPracticeTest();
-    else openFlashcards();
+    else if (button.dataset.task === "cards") openFlashcards();
+    else openReadiness();
   }),
 );
 document

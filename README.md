@@ -27,6 +27,16 @@ Each task has a **Reset** button beside its reference PDF link. A confirmation e
 
 Both PDFs and the handbook renderer's fonts, character maps, and image decoders are served locally. The prepare scripts copy the decoder assets from installed dependencies before development and production builds. Google Fonts supplies the interface fonts, with local font fallbacks when unavailable.
 
+## Promotion Readiness
+
+The **Readiness** task combines a saved profile for each target rank with source-backed promotion checks. Enter the last promotion date (training start date for Rokyu), points earned in the current cycle, pre-test classes attended, and any official written/practical assessment results. Time in grade uses calendar months, including month-end and leap-year boundaries, and displays the earliest minimum date and days remaining. Blank fields remain **Not recorded**; future dates and invalid scores are flagged.
+
+The guide requires a 75% written-exam score, practical average of 3 out of 4, rank-specific points/time minimums, and two pre-test classes after selection for testing. The view links to those requirements. Ikkyu explicitly flags the conflict between 12 months in the time-in-grade table and 18 months in the promotion record; it does not silently treat either as confirmed.
+
+The latest completed Practice Test score is retained separately for each target rank, including its date, question count, full/partial coverage, answer format, and unassessed questions. Scores from older saved results can be shown with **Date unavailable**. New tests and retries do not erase the previous completed score until another result for that rank replaces it. Practice scores are preparation feedback, never official written-exam results. Throw Guide checks are counted cumulatively; additional source-listed ground techniques, chokes, arm locks, and breakfalls have self-reported preparation checklists.
+
+Readiness records stay in this browser. Its Reset clears readiness profiles and additional skill checks, but preserves Practice Test scores and Throw Guide checks. Practice Test Reset also clears its retained practice-score snapshots. Minimums and practice completion do not constitute promotion approval; Sensei determines testing eligibility and promotion. Enter new cycle data after a promotion because points and time in grade reset.
+
 ## Content Editor
 
 Run `npm run content:edit` to open the local Content Manager, normally at `http://127.0.0.1:5174/`. It supports documents, vocabulary/pronunciations, questions and answer choices, throws, curriculum groups, and rank requirements. Edits are reviewed and validated before saving to [content/library.json](content/library.json), with local backups and stable IDs. PDF uploads include text extraction and optional local OCR; imports do not automatically replace curated answers. The editor is separate from the public build. See [content/README.md](content/README.md) for the review and GitHub publishing workflow.

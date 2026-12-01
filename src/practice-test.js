@@ -29,6 +29,7 @@ import { getMultiSelectDefinition } from "./practice-test-multiselect.js";
 import { getMissedQuestions, updateMissed, createMissedReview } from "./review-history.js";
 import library from "../content/library.json" with { type: "json" };
 import { getSourceUrl } from "./content-sources.js";
+import { practiceSnapshot } from "./readiness-content.js";
 
 const icons = {
   Play,
@@ -180,6 +181,7 @@ function restoreSession(value) {
     answers,
     index: restoreQuestionIndex(value, questionIds),
     stage: value.stage,
+    completedAt: typeof value.completedAt === "string" ? value.completedAt : null,
   };
 }
 
@@ -647,6 +649,9 @@ export function createPracticeTest({
 
   function finish() {
     session.stage = "results";
+    session.completedAt = new Date().toISOString();
+    const history = storage.read("test:latest-results", {});
+    storage.write("test:latest-results", { ...history, [session.config.rank]: practiceSnapshot(session, session.completedAt) });
     persist();
     render();
     focusHeading("test-result-title");
@@ -763,7 +768,7 @@ export function createPracticeTest({
     show: render,
     reset() {
       if (
-        !["test:session", "test:settings", "test:missed"].every((key) => storage.remove(key))
+        !["test:session", "test:settings", "test:missed", "test:latest-results"].every((key) => storage.remove(key))
       )
         return false;
       session = null;
